@@ -1362,33 +1362,7 @@
       </div>
 
       <div class="cloud-section">
-        <h4>
-          <span>1. Proyecto Supabase</span>
-          <button type="button" class="btn-outline btn-sm" id="btnCopySql" title="Copia el script SQL para crear las tablas con RLS en Supabase">
-            📋 Copiar SQL de tablas
-          </button>
-        </h4>
-        <p class="cloud-help">
-          Pega la <strong>Project URL</strong> y la <strong>Publishable / Anon Key</strong> de tu proyecto Supabase (en <em>Project Settings → API</em>). Tus datos quedan protegidos por Row Level Security (RLS).
-        </p>
-        <div class="field" style="margin-bottom:10px;">
-          <label for="sbUrlInput" style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Project URL</label>
-          <input type="text" id="sbUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co" autocomplete="off" />
-        </div>
-        <div class="field" style="margin-bottom:10px;">
-          <label for="sbKeyInput" style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Publishable / Anon Key</label>
-          <input type="text" id="sbKeyInput" placeholder="sb_publishable_... o eyJhbGci..." autocomplete="off" />
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-primary btn-sm" id="btnSaveSbConfig">Guardar conexión</button>
-          <button type="button" class="btn-outline btn-sm" id="btnCopyMobileLink" title="Copia un enlace con la URL y clave listas para abrir en tu iPhone o iPad">
-            🔗 Copiar enlace para iPhone / iPad
-          </button>
-        </div>
-      </div>
-
-      <div class="cloud-section">
-        <h4>2. Tu Cuenta Personal</h4>
+        <h4>Tu Cuenta Personal</h4>
         <div id="cloudLoggedOutView">
           <p class="cloud-help">
             Crea tu usuario una vez y usa el mismo correo en tu PC, iPhone y iPad para sincronizar tarjetas, intervalos SRS e historial de voz.
@@ -1420,6 +1394,33 @@
 
         <div id="cloudMsgBox" style="margin-top:10px;font-size:0.82rem;display:none;"></div>
       </div>
+
+      <details class="cloud-section" style="margin-bottom:0;">
+        <summary style="cursor:pointer;font-size:0.84rem;font-weight:600;color:var(--text-muted);">
+          ⚙️ Configuración avanzada del proyecto Supabase (ya preconfigurado)
+        </summary>
+        <div style="margin-top:12px;">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+            <button type="button" class="btn-outline btn-sm" id="btnCopySql" title="Copia el script SQL para crear las tablas con RLS en Supabase">
+              📋 Copiar SQL de tablas
+            </button>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="sbUrlInput" style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Project URL</label>
+            <input type="text" id="sbUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co" autocomplete="off" />
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="sbKeyInput" style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Publishable / Anon Key</label>
+            <input type="text" id="sbKeyInput" placeholder="sb_publishable_... o eyJhbGci..." autocomplete="off" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary btn-sm" id="btnSaveSbConfig">Guardar conexión</button>
+            <button type="button" class="btn-outline btn-sm" id="btnCopyMobileLink">
+              🔗 Copiar enlace para iPhone / iPad
+            </button>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -1517,8 +1518,15 @@
       // Opcional: pega aquí tu URL y Publishable/Anon Key de Supabase antes de hacer push a GitHub Pages
       // para que tu iPhone y iPad se conecten sin tener que pegar la clave manualmente.
       // Es seguro gracias a Row Level Security (RLS) + inicio de sesión con tu correo.
-      const DEFAULT_SUPABASE_URL = "";
-      const DEFAULT_SUPABASE_ANON_KEY = "";
+      const DEFAULT_SUPABASE_URL = "https://ewkbpurjuezojzzbechh.supabase.co";
+      const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_1wa28v9fwoxV4aHyDdrBhQ_LENnX4yr";
+
+      function normalizeSupabaseUrl(raw) {
+        return String(raw || "")
+          .trim()
+          .replace(/\/+(?:rest|auth)\/v1\/?$/i, "")
+          .replace(/\/+$/, "");
+      }
 
       const SUPABASE_SETUP_SQL = `-- Ejecuta esto una vez en Supabase -> SQL Editor
 create table if not exists public.ptbr_cards (
@@ -1789,7 +1797,7 @@ create policy "ptbr_profiles_owner_all" on public.ptbr_profiles for all to authe
           const savedCfg = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "null");
           if (savedCfg && savedCfg.url && savedCfg.anonKey) {
             cloudCfg = {
-              url: String(savedCfg.url).trim().replace(/\/+$/, ""),
+              url: normalizeSupabaseUrl(savedCfg.url),
               anonKey: String(savedCfg.anonKey).trim()
             };
           }
@@ -1802,7 +1810,7 @@ create policy "ptbr_profiles_owner_all" on public.ptbr_profiles for all to authe
           const qKey = params.get("sb_key");
           if (qUrl && qKey) {
             cloudCfg = {
-              url: qUrl.trim().replace(/\/+$/, ""),
+              url: normalizeSupabaseUrl(qUrl),
               anonKey: qKey.trim()
             };
             localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
@@ -3405,12 +3413,13 @@ create policy "ptbr_profiles_owner_all" on public.ptbr_profiles for all to authe
         });
 
         document.getElementById("btnSaveSbConfig").addEventListener("click", () => {
-          const url = document.getElementById("sbUrlInput").value.trim().replace(/\/+$/, "");
+          const url = normalizeSupabaseUrl(document.getElementById("sbUrlInput").value);
           const anonKey = document.getElementById("sbKeyInput").value.trim();
           if (!url || !anonKey) {
             setCloudMessage("Ingresa tanto la Project URL como la Publishable / Anon Key.", true);
             return;
           }
+          document.getElementById("sbUrlInput").value = url;
           cloudCfg = { url, anonKey };
           localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
           updateCloudUI();
