@@ -45,3 +45,8 @@ create policy "ptbr_profiles_owner_all"
   to authenticated
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
+
+-- 3. Permisos explícitos de tabla para el rol autenticado de Supabase API
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.ptbr_cards to authenticated;
+grant select, insert, update, delete on table public.ptbr_profiles to authenticated;

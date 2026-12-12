@@ -1554,7 +1554,11 @@ create table if not exists public.ptbr_profiles (
 alter table public.ptbr_profiles enable row level security;
 drop policy if exists "ptbr_profiles_owner_all" on public.ptbr_profiles;
 create policy "ptbr_profiles_owner_all" on public.ptbr_profiles for all to authenticated
-  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);`;
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.ptbr_cards to authenticated;
+grant select, insert, update, delete on table public.ptbr_profiles to authenticated;`;
 
       // Tarjetas precargadas desde tarjetas_anki_ptbr.csv (36 tarjetas)
       const DEFAULT_CSV = `[Corrección PT-BR - falso_amigo]<br>Intención en español: <b>todavía (aún)</b><br>Evitar: <i>todavia</i>;<b>ainda (todavia = sin embargo)</b><br><br>Ejemplo: <i>Ainda não recebemos o relatório do sensor.</i>;ptbr_error_fosil
