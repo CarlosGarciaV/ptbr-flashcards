@@ -1,0 +1,10 @@
+.agent/
+__pycache__/
+*.py[cod]
+*.gdoc
+*.gsheet
+*.gslides
+desktop.ini
+.DS_Store
+.env
+.env.*

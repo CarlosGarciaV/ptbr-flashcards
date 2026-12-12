@@ -1,0 +1,543 @@
+{
+  "sesiones": [
+    {
+      "fecha": "2026-12-06",
+      "nivel_objetivo": "B2",
+      "skill_map": {
+        "gramatica_contraste": 1,
+        "lectura_inferencia": 2,
+        "escritura_corporativa": 1,
+        "produccion_oral": 1,
+        "comprension_auditiva": 2
+      },
+      "errores_fosiles": [
+        {
+          "tipo": "falso_amigo",
+          "esp": "todavía (aún)",
+          "ptbr_erroneo": "todavia",
+          "ptbr_correcto": "ainda (todavia = sin embargo)",
+          "ejemplo_contexto": "Ainda não recebemos o relatório do sensor.",
+          "ultima_vez": "2026-12-06",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "falso_amigo",
+          "esp": "obligado (forzado)",
+          "ptbr_erroneo": "nos vimos obligado",
+          "ptbr_correcto": "fomos forçados / tivemos que",
+          "ejemplo_contexto": "Por isso, tivemos que parar o teste no laboratório.",
+          "ultima_vez": "2026-12-06",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "falso_amigo",
+          "esp": "equipo (hardware / máquina)",
+          "ptbr_erroneo": "equipe",
+          "ptbr_correcto": "equipamento (equipe = equipo de personas)",
+          "ejemplo_contexto": "Vamos revisar a calibração do equipamento amanhã de manhã.",
+          "ultima_vez": "2026-12-06",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "falso_amigo",
+          "esp": "aceite técnico (aceptación)",
+          "ptbr_erroneo": "confundido con óleo (lubricante)",
+          "ptbr_correcto": "aceite técnico (aprobación / recepción formal)",
+          "ejemplo_contexto": "Só vamos dar o aceite técnico após os testes de bancada.",
+          "ultima_vez": "2026-12-06",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "gramatica_ser_estar",
+          "esp": "estoy cansado / está fría",
+          "ptbr_erroneo": "eu seu cansado / e gelada",
+          "ptbr_correcto": "eu estou (tô) cansado / está (tá) gelada",
+          "ejemplo_contexto": "Estou muito cansado, mas a comida está boa e o chope está bem gelado.",
+          "ultima_vez": "2026-12-06",
+          "veces_detectado": 1
+        }
+      ],
+      "vocabulario_tecnico": [
+        {
+          "ptbr": "relatório",
+          "esp": "reporte / informe",
+          "nota": "Nunca usar 'reporte' como sustantivo en PT-BR",
+          "fecha_agregado": "2026-12-06"
+        },
+        {
+          "ptbr": "aceite técnico",
+          "esp": "aceptación técnica / visto bueno",
+          "nota": "Sustantivo derivado de aceitar; aceite lubricante es 'óleo'",
+          "fecha_agregado": "2026-12-06"
+        },
+        {
+          "ptbr": "testes de bancada",
+          "esp": "pruebas de banco / laboratorio",
+          "nota": "Muy común en comisionamiento e ingeniería",
+          "fecha_agregado": "2026-12-06"
+        },
+        {
+          "ptbr": "equipamento",
+          "esp": "equipo (hardware / máquina)",
+          "nota": "Diferenciar siempre de 'equipe' (equipo humano)",
+          "fecha_agregado": "2026-12-06"
+        }
+      ],
+      "proximo_foco": "Contraste entre 'ser' y 'estar' + falsos amigos técnicos (relatório, equipamento, ainda)",
+      "fecha_registro": "2026-12-06T17:41:44"
+    },
+    {
+      "fecha": "2026-12-06",
+      "nivel_objetivo": "B2",
+      "skill_map": {
+        "gramatica_contraste": 2,
+        "lectura_inferencia": 2,
+        "escritura_corporativa": 1,
+        "produccion_oral": 1,
+        "comprension_auditiva": 2
+      },
+      "errores_fosiles": [
+        {
+          "tipo": "gramatica_futuro_perifrastico",
+          "esp": "vamos a revisar",
+          "ptbr_erroneo": "vamos a revisar",
+          "ptbr_correcto": "vamos revisar (sin preposición 'a' entre ir + infinitivo)",
+          "ejemplo_contexto": "Quando a gente chegar no escritório, vamos revisar o equipamento.",
+          "ultima_vez": "2026-12-06",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "gramatica_futuro_subjuntivo",
+          "esp": "cuando lleguemos / si necesitas",
+          "ptbr_erroneo": "quando a gente chegue / se você precisa",
+          "ptbr_correcto": "quando a gente chegar / se você precisar",
+          "ejemplo_contexto": "Se você precisar do manual, eu te envio.",
+          "ultima_vez": "2026-12-06",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "falso_amigo",
+          "esp": "revisar / verificar (un equipo)",
+          "ptbr_erroneo": "pesquisar o equipamento",
+          "ptbr_correcto": "revisar / verificar / checar o equipamento",
+          "ejemplo_contexto": "Vamos revisar o equipamento antes de liberar o sistema.",
+          "ultima_vez": "2026-12-06",
+          "veces_detectado": 1
+        }
+      ],
+      "vocabulario_tecnico": [
+        {
+          "ptbr": "revisar / verificar",
+          "esp": "revisar / inspeccionar",
+          "nota": "Usar en lugar de 'pesquisar' (que significa investigar)",
+          "fecha_agregado": "2026-12-06"
+        },
+        {
+          "ptbr": "desligado / desconectado",
+          "esp": "apagado / desconectado",
+          "nota": "Usar prefijo 'des-' en lugar de 'não ligado'",
+          "fecha_agregado": "2026-12-06"
+        },
+        {
+          "ptbr": "escritório",
+          "esp": "oficina",
+          "nota": "Falso amigo; el mueble es 'escrivaninha'",
+          "fecha_agregado": "2026-12-06"
+        }
+      ],
+      "proximo_foco": "Redacción de correos corporativos y reportes de comisionamiento (modo escritura)",
+      "fecha_registro": "2026-12-06T20:46:01"
+    },
+    {
+      "fecha": "2026-12-08",
+      "nivel_objetivo": "B2",
+      "skill_map": {
+        "gramatica_contraste": 2,
+        "lectura_inferencia": 2,
+        "escritura_corporativa": 2,
+        "produccion_oral": 1,
+        "comprension_auditiva": 2
+      },
+      "errores_fosiles": [
+        {
+          "tipo": "preposicion_regimen",
+          "esp": "antes de liberar / dentro de las especificaciones",
+          "ptbr_erroneo": "antes liberar / dentro as especificaçao",
+          "ptbr_correcto": "antes de liberar / dentro das especificações",
+          "ejemplo_contexto": "A calibração está dentro das especificações antes de liberar o equipamento.",
+          "ultima_vez": "2026-12-08",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "preposicion_finalidad",
+          "esp": "para cerrar el reporte",
+          "ptbr_erroneo": "pelo fechar o relatório",
+          "ptbr_correcto": "para encerrar (ou fechar) o relatório",
+          "ejemplo_contexto": "Ficamos no aguardo do seu aceite técnico para encerrar o relatório.",
+          "ultima_vez": "2026-12-08",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "falso_amigo",
+          "esp": "datos (numéricos / técnicos)",
+          "ptbr_erroneo": "data (significa 'fecha')",
+          "ptbr_correcto": "os dados",
+          "ejemplo_contexto": "Enviaremos os dados por e-mail amanhã de manhã.",
+          "ultima_vez": "2026-12-08",
+          "veces_detectado": 1
+        }
+      ],
+      "vocabulario_tecnico": [
+        {
+          "ptbr": "Ficamos no aguardo do seu aceite técnico",
+          "esp": "Quedamos a la espera de su aceptación técnica",
+          "nota": "Fórmula estándar profesional en correos de cierre en Brasil",
+          "fecha_agregado": "2026-12-08"
+        },
+        {
+          "ptbr": "os dados",
+          "esp": "los datos",
+          "nota": "Siempre masculino plural; 'a data' es la fecha",
+          "fecha_agregado": "2026-12-08"
+        },
+        {
+          "ptbr": "falha de comunicação",
+          "esp": "falla de comunicación",
+          "nota": "'Falha' es femenino en PT-BR",
+          "fecha_agregado": "2026-12-08"
+        },
+        {
+          "ptbr": "encerrar o relatório",
+          "esp": "cerrar el reporte",
+          "nota": "Más formal que 'fechar' en documentos técnicos",
+          "fecha_agregado": "2026-12-08"
+        }
+      ],
+      "proximo_foco": "Entrenamiento de fluidez, nasalización (-ão/-ões) y palatalización (ti/di) en modo oral",
+      "fecha_registro": "2026-12-08T15:07:38"
+    },
+    {
+      "fecha": "2026-12-09",
+      "nivel_objetivo": "B2",
+      "skill_map": {
+        "gramatica_contraste": 2,
+        "lectura_inferencia": 2,
+        "escritura_corporativa": 2,
+        "produccion_oral": 1,
+        "comprension_auditiva": 2
+      },
+      "errores_fosiles": [
+        {
+          "tipo": "ortografia_conjugacion",
+          "esp": "ellos tienen (plural de ter)",
+          "ptbr_erroneo": "eles tem",
+          "ptbr_correcto": "eles têm (con circunflejo obligatorio en plural)",
+          "ejemplo_contexto": "Eles têm a última versão do relatório.",
+          "ultima_vez": "2026-12-09",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "concordancia_colectivo",
+          "esp": "el equipo va a testar",
+          "ptbr_erroneo": "a equipo vão testar",
+          "ptbr_correcto": "a equipe vai testar (sustantivo colectivo singular)",
+          "ejemplo_contexto": "A equipe vai testar o sensor amanhã.",
+          "ultima_vez": "2026-12-09",
+          "veces_detectado": 1
+        }
+      ],
+      "vocabulario_tecnico": [
+        {
+          "ptbr": "a equipe",
+          "esp": "el equipo (personas)",
+          "nota": "Femenino singular; concuerda en singular (a equipe vai)",
+          "fecha_agregado": "2026-12-09"
+        },
+        {
+          "ptbr": "o chamado",
+          "esp": "el ticket / orden de servicio",
+          "nota": "Usado en soporte técnico e IT (abrir um chamado)",
+          "fecha_agregado": "2026-12-09"
+        }
+      ],
+      "reglas_aprendidas": [
+        {
+          "bloque": "A - Conjugación",
+          "titulo": "Presente de Indicativo Regular e Irregulares Base",
+          "regla": "En PT-BR operativo se usan 4 personas: eu, você/ele/a gente, nós, vocês/eles. La 3.ª plural termina en -m (-am, -em), nunca en -n. Irregulares clave: ser (sou/é/somos/são), estar (estou/está/estamos/estão), ter (tenho/tem/temos/têm), ir (vou/vai/vamos/vão), fazer (faço/faz/fazemos/fazem).",
+          "ejemplo": "Nós temos duas peças em estoque, mas o fornecedor faz a entrega na sexta.",
+          "fecha_agregado": "2026-12-09"
+        }
+      ],
+      "conjugaciones_clave": [
+        {
+          "verbo": "ter",
+          "tiempo": "Presente de Indicativo",
+          "persona": "eles / vocês",
+          "forma": "têm",
+          "ejemplo": "Eles têm a última versão do manual.",
+          "fecha_agregado": "2026-12-09"
+        },
+        {
+          "verbo": "ir",
+          "tiempo": "Presente de Indicativo",
+          "persona": "vocês / eles",
+          "forma": "vão",
+          "ejemplo": "Vocês vão para a fábrica hoje?",
+          "fecha_agregado": "2026-12-09"
+        },
+        {
+          "verbo": "fazer",
+          "tiempo": "Presente de Indicativo",
+          "persona": "eu / ele",
+          "forma": "faço / faz",
+          "ejemplo": "Eu faço o relatório e o fornecedor faz a entrega.",
+          "fecha_agregado": "2026-12-09"
+        }
+      ],
+      "proximo_foco": "Ficha 2 de modo fundamentos: Pretérito Perfeito (pasado puntual regular e irregular)",
+      "fecha_registro": "2026-12-09T19:49:35"
+    }
+  ],
+  "skill_map_actual": {
+    "gramatica_contraste": 2,
+    "lectura_inferencia": 2,
+    "escritura_corporativa": 2,
+    "produccion_oral": 1,
+    "comprension_auditiva": 2
+  },
+  "errores_fosiles_acumulados": [
+    {
+      "tipo": "falso_amigo",
+      "esp": "todavía (aún)",
+      "ptbr_erroneo": "todavia",
+      "ptbr_correcto": "ainda (todavia = sin embargo)",
+      "ejemplo_contexto": "Ainda não recebemos o relatório do sensor.",
+      "ultima_vez": "2026-12-06",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "falso_amigo",
+      "esp": "obligado (forzado)",
+      "ptbr_erroneo": "nos vimos obligado",
+      "ptbr_correcto": "fomos forçados / tivemos que",
+      "ejemplo_contexto": "Por isso, tivemos que parar o teste no laboratório.",
+      "ultima_vez": "2026-12-06",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "falso_amigo",
+      "esp": "equipo (hardware / máquina)",
+      "ptbr_erroneo": "equipe",
+      "ptbr_correcto": "equipamento (equipe = equipo de personas)",
+      "ejemplo_contexto": "Vamos revisar a calibração do equipamento amanhã de manhã.",
+      "ultima_vez": "2026-12-06",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "falso_amigo",
+      "esp": "aceite técnico (aceptación)",
+      "ptbr_erroneo": "confundido con óleo (lubricante)",
+      "ptbr_correcto": "aceite técnico (aprobación / recepción formal)",
+      "ejemplo_contexto": "Só vamos dar o aceite técnico após os testes de bancada.",
+      "ultima_vez": "2026-12-06",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "gramatica_ser_estar",
+      "esp": "estoy cansado / está fría",
+      "ptbr_erroneo": "eu seu cansado / e gelada",
+      "ptbr_correcto": "eu estou (tô) cansado / está (tá) gelada",
+      "ejemplo_contexto": "Estou muito cansado, mas a comida está boa e o chope está bem gelado.",
+      "ultima_vez": "2026-12-06",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "gramatica_futuro_perifrastico",
+      "esp": "vamos a revisar",
+      "ptbr_erroneo": "vamos a revisar",
+      "ptbr_correcto": "vamos revisar (sin preposición 'a' entre ir + infinitivo)",
+      "ejemplo_contexto": "Quando a gente chegar no escritório, vamos revisar o equipamento.",
+      "ultima_vez": "2026-12-06",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "gramatica_futuro_subjuntivo",
+      "esp": "cuando lleguemos / si necesitas",
+      "ptbr_erroneo": "quando a gente chegue / se você precisa",
+      "ptbr_correcto": "quando a gente chegar / se você precisar",
+      "ejemplo_contexto": "Se você precisar do manual, eu te envio.",
+      "ultima_vez": "2026-12-06",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "falso_amigo",
+      "esp": "revisar / verificar (un equipo)",
+      "ptbr_erroneo": "pesquisar o equipamento",
+      "ptbr_correcto": "revisar / verificar / checar o equipamento",
+      "ejemplo_contexto": "Vamos revisar o equipamento antes de liberar o sistema.",
+      "ultima_vez": "2026-12-06",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "preposicion_regimen",
+      "esp": "antes de liberar / dentro de las especificaciones",
+      "ptbr_erroneo": "antes liberar / dentro as especificaçao",
+      "ptbr_correcto": "antes de liberar / dentro das especificações",
+      "ejemplo_contexto": "A calibração está dentro das especificações antes de liberar o equipamento.",
+      "ultima_vez": "2026-12-08",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "preposicion_finalidad",
+      "esp": "para cerrar el reporte",
+      "ptbr_erroneo": "pelo fechar o relatório",
+      "ptbr_correcto": "para encerrar (ou fechar) o relatório",
+      "ejemplo_contexto": "Ficamos no aguardo do seu aceite técnico para encerrar o relatório.",
+      "ultima_vez": "2026-12-08",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "falso_amigo",
+      "esp": "datos (numéricos / técnicos)",
+      "ptbr_erroneo": "data (significa 'fecha')",
+      "ptbr_correcto": "os dados",
+      "ejemplo_contexto": "Enviaremos os dados por e-mail amanhã de manhã.",
+      "ultima_vez": "2026-12-08",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "ortografia_conjugacion",
+      "esp": "ellos tienen (plural de ter)",
+      "ptbr_erroneo": "eles tem",
+      "ptbr_correcto": "eles têm (con circunflejo obligatorio en plural)",
+      "ejemplo_contexto": "Eles têm a última versão do relatório.",
+      "ultima_vez": "2026-12-09",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "concordancia_colectivo",
+      "esp": "el equipo va a testar",
+      "ptbr_erroneo": "a equipo vão testar",
+      "ptbr_correcto": "a equipe vai testar (sustantivo colectivo singular)",
+      "ejemplo_contexto": "A equipe vai testar o sensor amanhã.",
+      "ultima_vez": "2026-12-09",
+      "veces_detectado": 1
+    }
+  ],
+  "vocabulario_tecnico_acumulado": [
+    {
+      "ptbr": "relatório",
+      "esp": "reporte / informe",
+      "nota": "Nunca usar 'reporte' como sustantivo en PT-BR",
+      "fecha_agregado": "2026-12-06"
+    },
+    {
+      "ptbr": "aceite técnico",
+      "esp": "aceptación técnica / visto bueno",
+      "nota": "Sustantivo derivado de aceitar; aceite lubricante es 'óleo'",
+      "fecha_agregado": "2026-12-06"
+    },
+    {
+      "ptbr": "testes de bancada",
+      "esp": "pruebas de banco / laboratorio",
+      "nota": "Muy común en comisionamiento e ingeniería",
+      "fecha_agregado": "2026-12-06"
+    },
+    {
+      "ptbr": "equipamento",
+      "esp": "equipo (hardware / máquina)",
+      "nota": "Diferenciar siempre de 'equipe' (equipo humano)",
+      "fecha_agregado": "2026-12-06"
+    },
+    {
+      "ptbr": "revisar / verificar",
+      "esp": "revisar / inspeccionar",
+      "nota": "Usar en lugar de 'pesquisar' (que significa investigar)",
+      "fecha_agregado": "2026-12-06"
+    },
+    {
+      "ptbr": "desligado / desconectado",
+      "esp": "apagado / desconectado",
+      "nota": "Usar prefijo 'des-' en lugar de 'não ligado'",
+      "fecha_agregado": "2026-12-06"
+    },
+    {
+      "ptbr": "escritório",
+      "esp": "oficina",
+      "nota": "Falso amigo; el mueble es 'escrivaninha'",
+      "fecha_agregado": "2026-12-06"
+    },
+    {
+      "ptbr": "Ficamos no aguardo do seu aceite técnico",
+      "esp": "Quedamos a la espera de su aceptación técnica",
+      "nota": "Fórmula estándar profesional en correos de cierre en Brasil",
+      "fecha_agregado": "2026-12-08"
+    },
+    {
+      "ptbr": "os dados",
+      "esp": "los datos",
+      "nota": "Siempre masculino plural; 'a data' es la fecha",
+      "fecha_agregado": "2026-12-08"
+    },
+    {
+      "ptbr": "falha de comunicação",
+      "esp": "falla de comunicación",
+      "nota": "'Falha' es femenino en PT-BR",
+      "fecha_agregado": "2026-12-08"
+    },
+    {
+      "ptbr": "encerrar o relatório",
+      "esp": "cerrar el reporte",
+      "nota": "Más formal que 'fechar' en documentos técnicos",
+      "fecha_agregado": "2026-12-08"
+    },
+    {
+      "ptbr": "a equipe",
+      "esp": "el equipo (personas)",
+      "nota": "Femenino singular; concuerda en singular (a equipe vai)",
+      "fecha_agregado": "2026-12-09"
+    },
+    {
+      "ptbr": "o chamado",
+      "esp": "el ticket / orden de servicio",
+      "nota": "Usado en soporte técnico e IT (abrir um chamado)",
+      "fecha_agregado": "2026-12-09"
+    }
+  ],
+  "reglas_aprendidas_acumuladas": [
+    {
+      "bloque": "A - Conjugación",
+      "titulo": "Presente de Indicativo Regular e Irregulares Base",
+      "regla": "En PT-BR operativo se usan 4 personas: eu, você/ele/a gente, nós, vocês/eles. La 3.ª plural termina en -m (-am, -em), nunca en -n. Irregulares clave: ser (sou/é/somos/são), estar (estou/está/estamos/estão), ter (tenho/tem/temos/têm), ir (vou/vai/vamos/vão), fazer (faço/faz/fazemos/fazem).",
+      "ejemplo": "Nós temos duas peças em estoque, mas o fornecedor faz a entrega na sexta.",
+      "fecha_agregado": "2026-12-09"
+    }
+  ],
+  "conjugaciones_clave_acumuladas": [
+    {
+      "verbo": "ter",
+      "tiempo": "Presente de Indicativo",
+      "persona": "eles / vocês",
+      "forma": "têm",
+      "ejemplo": "Eles têm a última versão do manual.",
+      "fecha_agregado": "2026-12-09"
+    },
+    {
+      "verbo": "ir",
+      "tiempo": "Presente de Indicativo",
+      "persona": "vocês / eles",
+      "forma": "vão",
+      "ejemplo": "Vocês vão para a fábrica hoje?",
+      "fecha_agregado": "2026-12-09"
+    },
+    {
+      "verbo": "fazer",
+      "tiempo": "Presente de Indicativo",
+      "persona": "eu / ele",
+      "forma": "faço / faz",
+      "ejemplo": "Eu faço o relatório e o fornecedor faz a entrega.",
+      "fecha_agregado": "2026-12-09"
+    }
+  ]
+}

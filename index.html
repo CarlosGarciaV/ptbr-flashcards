@@ -1,0 +1,3518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="PT-BR Anki" />
+  <meta name="description" content="Flashcards tipo Anki y laboratorio de pronunciación PT-BR con repetición espaciada y sincronización en la nube." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <title>PT-BR Flashcards — Estudio tipo Anki</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #eef1f8;
+      --text: #161b26;
+      --text-muted: #5a6478;
+      --border: #dde3ef;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+
+      --again: #dc2626;
+      --again-soft: rgba(220, 38, 38, 0.12);
+      --hard: #d97706;
+      --hard-soft: rgba(217, 119, 6, 0.13);
+      --good: #16a34a;
+      --good-soft: rgba(22, 163, 74, 0.12);
+      --easy: #0284c7;
+      --easy-soft: rgba(2, 132, 199, 0.12);
+
+      --tag-error-bg: #fee2e2;
+      --tag-error-fg: #b91c1c;
+      --tag-vocab-bg: #dbeafe;
+      --tag-vocab-fg: #1d4ed8;
+      --tag-base-bg: #fef3c7;
+      --tag-base-fg: #b45309;
+      --tag-conj-bg: #dcfce7;
+      --tag-conj-fg: #15803d;
+      --tag-other-bg: #e9d5ff;
+      --tag-other-fg: #6b21a8;
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.2s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-elevated: #161b22;
+      --bg-subtle: #1f2630;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --border: #2c3440;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+
+      --again: #f87171;
+      --again-soft: rgba(248, 113, 113, 0.16);
+      --hard: #fbbf24;
+      --hard-soft: rgba(251, 191, 36, 0.16);
+      --good: #4ade80;
+      --good-soft: rgba(74, 222, 128, 0.16);
+      --easy: #38bdf8;
+      --easy-soft: rgba(56, 189, 248, 0.16);
+
+      --tag-error-bg: rgba(239, 68, 68, 0.18);
+      --tag-error-fg: #fca5a5;
+      --tag-vocab-bg: rgba(59, 130, 246, 0.2);
+      --tag-vocab-fg: #93c5fd;
+      --tag-base-bg: rgba(245, 158, 11, 0.2);
+      --tag-base-fg: #fcd34d;
+      --tag-conj-bg: rgba(34, 197, 94, 0.2);
+      --tag-conj-fg: #86efac;
+      --tag-other-bg: rgba(168, 85, 247, 0.2);
+      --tag-other-fg: #d8b4fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #16a34a 0%, #eab308 55%, #2563eb 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all var(--transition);
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    button:hover {
+      filter: brightness(0.96);
+    }
+
+    [data-theme="dark"] button:hover {
+      filter: brightness(1.12);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      filter: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      filter: none;
+    }
+
+    .btn-danger {
+      background: var(--again-soft);
+      color: var(--again);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 20px calc(48px + env(safe-area-inset-bottom));
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tag-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .chip .count {
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .chip.active .count {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .study-mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .study-mode-toggle input {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Progress Bar & Stats */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      margin-bottom: 22px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #16a34a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Tag Badge */
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .tag-error { background: var(--tag-error-bg); color: var(--tag-error-fg); }
+    .tag-vocab { background: var(--tag-vocab-bg); color: var(--tag-vocab-fg); }
+    .tag-base  { background: var(--tag-base-bg);  color: var(--tag-base-fg); }
+    .tag-conj  { background: var(--tag-conj-bg);  color: var(--tag-conj-fg); }
+    .tag-other { background: var(--tag-other-bg); color: var(--tag-other-fg); }
+
+    /* Cloud Sync Status Button & Modal */
+    .cloud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .cloud-dot.online { background: var(--good); box-shadow: 0 0 0 3px var(--good-soft); }
+    .cloud-dot.syncing { background: var(--primary); animation: ttsPulse 1s infinite; }
+    .cloud-dot.pending { background: var(--hard); }
+    .cloud-dot.error { background: var(--again); }
+
+    .cloud-section {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--bg);
+      margin-bottom: 14px;
+    }
+
+    .cloud-section h4 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cloud-help {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    /* Flashcard 3D Stage */
+    .stage {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card-scene {
+      perspective: 1200px;
+      min-height: 330px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    .card-3d {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .card-face.card-back {
+      transform: rotateY(180deg);
+      border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .side-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .card-content {
+      font-size: 1.18rem;
+      line-height: 1.65;
+      text-align: center;
+      margin: auto 0;
+      padding: 12px 4px;
+      word-break: break-word;
+    }
+
+    .card-content b, .card-content strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .card-content i, .card-content em {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .card-back .card-content b,
+    .card-back .card-content strong {
+      color: var(--good);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      margin-top: 14px;
+    }
+
+    /* TTS Controls (PT-BR Audio) */
+    .tts-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-self: center;
+      margin-top: 10px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .btn-tts {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .btn-tts.speaking {
+      background: var(--good-soft);
+      color: var(--good);
+      border-color: color-mix(in srgb, var(--good) 40%, transparent);
+      animation: ttsPulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes ttsPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+    }
+
+    .speed-toggle {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .speed-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .speed-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Laboratorio de Pronunciación PT-BR */
+    .speak-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .speak-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .speak-examples {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .speak-section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .phrase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .phrase-chip {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: left;
+    }
+
+    .phrase-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+      filter: none;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    /* Study Controls */
+    .study-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-reveal {
+      width: 100%;
+      max-width: 340px;
+      padding: 13px 20px;
+      font-size: 0.98rem;
+      border-radius: 12px;
+    }
+
+    .rating-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .rate-btn {
+      flex-direction: column;
+      padding: 12px 10px;
+      border-radius: 12px;
+      gap: 2px;
+      border: 1px solid transparent;
+    }
+
+    .rate-btn .rate-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .rate-btn .rate-interval {
+      font-size: 0.74rem;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    .rate-again { background: var(--again-soft); color: var(--again); border-color: color-mix(in srgb, var(--again) 28%, transparent); }
+    .rate-hard  { background: var(--hard-soft);  color: var(--hard);  border-color: color-mix(in srgb, var(--hard) 28%, transparent); }
+    .rate-good  { background: var(--good-soft);  color: var(--good);  border-color: color-mix(in srgb, var(--good) 28%, transparent); }
+    .rate-easy  { background: var(--easy-soft);  color: var(--easy);  border-color: color-mix(in srgb, var(--easy) 28%, transparent); }
+
+    /* Empty / Done State */
+    .empty-state {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 44px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-state .emoji {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    .empty-state h2 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      max-width: 460px;
+      margin: 0 auto 20px;
+      font-size: 0.92rem;
+    }
+
+    .empty-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Manage Deck Table/List */
+    .panel-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"], input[type="search"], select, textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      width: 100%;
+      transition: border-color var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-bar input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-bar select {
+      width: auto;
+      min-width: 190px;
+    }
+
+    .deck-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .deck-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .deck-col-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .deck-html {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .deck-html b { color: var(--primary); }
+    .deck-html i { color: var(--text-muted); }
+
+    .deck-item-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 150px;
+    }
+
+    .due-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Form & Preview */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .format-bar {
+      display: flex;
+      gap: 4px;
+    }
+
+    .format-bar button {
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      min-height: 110px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .preview-box b { color: var(--primary); }
+    .preview-box i { color: var(--text-muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.08rem;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px 18px;
+      text-align: center;
+      background: var(--bg);
+      transition: all var(--transition);
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dropzone p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .radio-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .import-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--bg-elevated);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @media (max-width: 760px) {
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .rating-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .deck-item {
+        grid-template-columns: 1fr;
+      }
+      .deck-item-meta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-scene, .card-3d {
+        min-height: 300px;
+      }
+      .card-content {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">PT</div>
+        <div>
+          <h1>PT-BR Flashcards</h1>
+          <small>Repetición espaciada tipo Anki · CSV (;)</small>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-outline" id="btnOpenCloud" title="Sincronización multidispositivo con Supabase">
+          <span class="cloud-dot" id="cloudDot"></span>
+          <span id="cloudBtnLabel">☁️ Nube</span>
+        </button>
+        <button class="btn-outline" id="btnOpenImport" title="Importar archivo CSV separado por ;">
+          ⬆ Importar CSV
+        </button>
+        <button class="btn-outline" id="btnExportCSV" title="Exportar mazo actual a CSV separado por ;">
+          ⬇ Exportar CSV
+        </button>
+        <button class="btn-icon" id="btnTheme" title="Cambiar modo claro / oscuro" aria-label="Cambiar tema">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="study" role="tab">Estudiar</button>
+      <button class="tab-btn" data-tab="speak" role="tab">🔊 Pronunciación</button>
+      <button class="tab-btn" data-tab="manage" role="tab">Gestionar Mazo</button>
+      <button class="tab-btn" data-tab="create" role="tab">+ Nueva Tarjeta</button>
+    </nav>
+
+    <!-- TAB 1: ESTUDIAR -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="toolbar">
+        <div class="tag-filters" id="studyTagFilters"></div>
+        <label class="study-mode-toggle" title="Incluye también tarjetas ya programadas para días futuros">
+          <input type="checkbox" id="chkPracticeAll" />
+          <span>Práctica libre (todas)</span>
+        </label>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <span class="stat-label">Pendientes</span>
+          <span class="stat-value" id="statDue">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Repasadas hoy</span>
+          <span class="stat-value" id="statReviewed">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Dominadas</span>
+          <span class="stat-value" id="statMastered">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Total en filtro</span>
+          <span class="stat-value" id="statTotal">0</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressLabel">Sesión actual</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="stage" id="studyStage">
+        <!-- Flashcard activa -->
+        <div id="cardWrapper">
+          <div class="card-scene" id="cardScene" tabindex="0" aria-label="Tarjeta de estudio. Clic o espacio para voltear.">
+            <div class="card-3d" id="card3d">
+              <div class="card-face card-front">
+                <div class="card-top">
+                  <span class="side-pill">Anverso</span>
+                  <span class="tag-badge" id="cardFrontTag"></span>
+                </div>
+                <div class="card-content" id="cardFrontContent"></div>
+                <div class="card-footer">
+                  <span>Haz clic o presiona <span class="kbd">Espacio</span> para ver la respuesta</span>
+                  <span id="cardMetaFront"></span>
+                </div>
+              </div>
+
+              <div class="card-face card-back">
+                <div class="card-top">
+                  <span class="side-pill">Reverso</span>
+                  <span class="tag-badge" id="cardBackTag"></span>
+                </div>
+                <div class="card-content" id="cardBackContent"></div>
+                <div class="tts-bar" id="ttsBar">
+                  <button type="button" class="btn-tts" id="btnSpeakPtBr" title="Escuchar pronunciación en PT-BR (Tecla R o S)">
+                    🔊 Escuchar PT-BR
+                  </button>
+                  <div class="speed-toggle" role="group" aria-label="Velocidad de voz PT-BR">
+                    <button type="button" class="speed-btn active" data-rate="1">Normal 1.0x</button>
+                    <button type="button" class="speed-btn" data-rate="0.75">Lento 0.75x</button>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <span>Califica <span class="kbd">1</span>–<span class="kbd">4</span> · Audio <span class="kbd">R</span>/<span class="kbd">S</span></span>
+                  <span id="cardMetaBack"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="study-controls">
+            <button class="btn-primary btn-reveal" id="btnReveal">
+              Mostrar respuesta (<span class="kbd" style="background:rgba(255,255,255,0.2);border-color:transparent;color:#fff;">Espacio</span>)
+            </button>
+
+            <div class="rating-grid" id="ratingGrid" style="display:none;">
+              <button class="rate-btn rate-again" data-grade="1">
+                <span class="rate-title">1 · Otra vez</span>
+                <span class="rate-interval" id="intAgain">&lt; 10 min</span>
+              </button>
+              <button class="rate-btn rate-hard" data-grade="2">
+                <span class="rate-title">2 · Difícil</span>
+                <span class="rate-interval" id="intHard">12 h</span>
+              </button>
+              <button class="rate-btn rate-good" data-grade="3">
+                <span class="rate-title">3 · Bien</span>
+                <span class="rate-interval" id="intGood">1 día</span>
+              </button>
+              <button class="rate-btn rate-easy" data-grade="4">
+                <span class="rate-title">4 · Fácil</span>
+                <span class="rate-interval" id="intEasy">4 días</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado completado -->
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="emoji">🎉</div>
+          <h2 id="emptyTitle">¡Al día con este mazo!</h2>
+          <p id="emptyDesc">No tienes más tarjetas pendientes por ahora en esta etiqueta. Puedes activar la práctica libre o cambiar de filtro.</p>
+          <div class="empty-actions">
+            <button class="btn-primary" id="btnEnablePractice">Repasar todas de nuevo</button>
+            <button class="btn-outline" id="btnSwitchAll">Ver todas las etiquetas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1.5: PRONUNCIACIÓN LIBRE PT-BR -->
+    <section id="tab-speak" class="tab-panel">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h2 style="font-size:1.12rem;margin-bottom:2px;">Práctica de Pronunciación PT-BR</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Escribe o pega cualquier palabra, frase o correo en portugués de Brasil para escucharlo en voz alta (<span class="kbd">Ctrl</span> + <span class="kbd">Enter</span>).
+            </p>
+          </div>
+          <span class="voice-badge" id="ttsVoiceBadge">Voz: pt-BR (predeterminada)</span>
+        </div>
+
+        <textarea
+          id="ttsSandboxInput"
+          rows="4"
+          style="min-height:130px;font-size:1.04rem;line-height:1.6;"
+          placeholder="Ej.: Bom dia! A equipe vai testar o equipamento amanhã de manhã. Não temos todas as informações da manutenção ainda."
+        ></textarea>
+
+        <div class="speak-controls">
+          <div class="speak-actions-left">
+            <button type="button" class="btn-primary" id="btnSpeakSandbox">
+              🔊 Reproducir PT-BR
+            </button>
+            <div class="speed-toggle" role="group" aria-label="Velocidad de lectura PT-BR">
+              <button type="button" class="speed-btn active" data-rate="1">Normal 1.0x</button>
+              <button type="button" class="speed-btn" data-rate="0.75">Lento 0.75x</button>
+            </div>
+            <button type="button" class="btn-outline" id="btnClearSandbox">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="speak-examples">
+          <div class="speak-section-title">Frases rápidas de fonética PT-BR (clic para escuchar)</div>
+          <div class="phrase-chips" id="quickPhrases">
+            <button type="button" class="phrase-chip" data-phrase="Bom dia! O atendimento ao cliente foi ótimo.">Palatalización (ti/di): Bom dia! O atendimento ao cliente foi ótimo.</button>
+            <button type="button" class="phrase-chip" data-phrase="Não temos todas as informações da manutenção ainda.">Nasalización (-ão/-ões): Não temos todas as informações da manutenção ainda.</button>
+            <button type="button" class="phrase-chip" data-phrase="Eles têm a última versão do relatório técnico.">Circunflejo plural: Eles têm a última versão do relatório técnico.</button>
+            <button type="button" class="phrase-chip" data-phrase="Ficamos no aguardo do seu aceite técnico para encerrar o relatório.">Corporativo: Ficamos no aguardo do seu aceite técnico para encerrar o relatório.</button>
+          </div>
+        </div>
+
+        <div class="speak-examples" id="ttsHistorySection" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div class="speak-section-title" style="margin-bottom:0;">Recientes (clic para repetir)</div>
+            <button type="button" class="btn-outline btn-sm" id="btnClearHistory">Borrar historial</button>
+          </div>
+          <div class="phrase-chips" id="ttsHistoryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GESTIONAR MAZO -->
+    <section id="tab-manage" class="tab-panel">
+      <div class="panel-card">
+        <div class="search-bar">
+          <input type="search" id="manageSearch" placeholder="Buscar en anverso, reverso o etiqueta..." />
+          <select id="manageTagFilter"></select>
+          <button class="btn-outline" id="btnResetProgress" title="Reiniciar intervalos y progreso SRS">
+            ↺ Reiniciar progreso
+          </button>
+          <button class="btn-outline" id="btnRestoreDefaults" title="Restaurar las 22 tarjetas PT-BR precargadas">
+            ★ Restaurar PT-BR base
+          </button>
+        </div>
+
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;" id="manageCount"></div>
+        <div class="deck-list" id="deckList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NUEVA TARJETA -->
+    <section id="tab-create" class="tab-panel">
+      <div class="panel-card">
+        <h2 style="font-size:1.1rem;margin-bottom:14px;">Crear nueva tarjeta</h2>
+        <form id="createForm">
+          <div class="form-grid">
+            <div>
+              <div class="field">
+                <div class="field-header">
+                  <label for="newFront">Anverso (admite HTML: &lt;b&gt;, &lt;i&gt;, &lt;br&gt;)</label>
+                  <div class="format-bar">
+                    <button type="button" data-fmt="b" data-target="newFront">&lt;b&gt;</button>
+                    <button type="button" data-fmt="i" data-target="newFront">&lt;i&gt;</button>
+                    <button type="button" data-fmt="br" data-target="newFront">&lt;br&gt;</button>
+                  </div>
+                </div>
+                <textarea id="newFront" required placeholder="Ej.: [Vocabulario Técnico PT-BR]<br>¿Cómo se dice: <b>reporte</b>?"></textarea>
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="newBack">Reverso (admite HTML: &lt;b&gt;, &lt;i&gt;, &lt;br&gt;)</label>
+                  <div class="format-bar">
+                    <button type="button" data-fmt="b" data-target="newBack">&lt;b&gt;</button>
+                    <button type="button" data-fmt="i" data-target="newBack">&lt;i&gt;</button>
+                    <button type="button" data-fmt="br" data-target="newBack">&lt;br&gt;</button>
+                  </div>
+                </div>
+                <textarea id="newBack" required placeholder="Ej.: <b>relatório</b><br><i>Nota: Nunca usar 'reporte' como sustantivo.</i>"></textarea>
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="newTag">Etiqueta (Tag)</label>
+                </div>
+                <input type="text" id="newTag" list="tagSuggestions" value="ptbr_vocabulario_tecnico" required placeholder="ptbr_error_fosil" />
+                <datalist id="tagSuggestions"></datalist>
+              </div>
+
+              <button type="submit" class="btn-primary">Guardar tarjeta en el mazo</button>
+            </div>
+
+            <div>
+              <div class="field">
+                <div class="field-header">
+                  <label>Vista previa — Anverso</label>
+                </div>
+                <div class="preview-box" id="previewFront"><span style="color:var(--text-muted)">Escribe en el anverso para ver el formato...</span></div>
+              </div>
+              <div class="field">
+                <div class="field-header">
+                  <label>Vista previa — Reverso</label>
+                </div>
+                <div class="preview-box" id="previewBack"><span style="color:var(--text-muted)">Escribe en el reverso para ver el formato...</span></div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL SINCRONIZACIÓN SUPABASE -->
+  <div class="modal-backdrop" id="cloudModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>☁️ Sincronización en la Nube (Supabase)</h3>
+        <button class="btn-icon" id="btnCloseCloud" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="cloud-section">
+        <h4>
+          <span>1. Proyecto Supabase</span>
+          <button type="button" class="btn-outline btn-sm" id="btnCopySql" title="Copia el script SQL para crear las tablas con RLS en Supabase">
+            📋 Copiar SQL de tablas
+          </button>
+        </h4>
+        <p class="cloud-help">
+          Pega la <strong>Project URL</strong> y la <strong>Publishable / Anon Key</strong> de tu proyecto Supabase (en <em>Project Settings → API</em>). Tus datos quedan protegidos por Row Level Security (RLS).
+        </p>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="sbUrlInput" style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Project URL</label>
+          <input type="text" id="sbUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co" autocomplete="off" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="sbKeyInput" style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Publishable / Anon Key</label>
+          <input type="text" id="sbKeyInput" placeholder="sb_publishable_... o eyJhbGci..." autocomplete="off" />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary btn-sm" id="btnSaveSbConfig">Guardar conexión</button>
+          <button type="button" class="btn-outline btn-sm" id="btnCopyMobileLink" title="Copia un enlace con la URL y clave listas para abrir en tu iPhone o iPad">
+            🔗 Copiar enlace para iPhone / iPad
+          </button>
+        </div>
+      </div>
+
+      <div class="cloud-section">
+        <h4>2. Tu Cuenta Personal</h4>
+        <div id="cloudLoggedOutView">
+          <p class="cloud-help">
+            Crea tu usuario una vez y usa el mismo correo en tu PC, iPhone y iPad para sincronizar tarjetas, intervalos SRS e historial de voz.
+          </p>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="sbEmail" style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Correo electrónico</label>
+            <input type="email" id="sbEmail" placeholder="tucorreo@ejemplo.com" autocomplete="email" style="font:inherit;color:var(--text);background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;width:100%;" />
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label for="sbPassword" style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">Contraseña (mín. 6 caracteres)</label>
+            <input type="password" id="sbPassword" placeholder="••••••••" autocomplete="current-password" style="font:inherit;color:var(--text);background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;width:100%;" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="btnSbSignIn">Iniciar sesión</button>
+            <button type="button" class="btn-outline" id="btnSbSignUp">Crear cuenta</button>
+          </div>
+        </div>
+
+        <div id="cloudLoggedInView" style="display:none;">
+          <p style="font-size:0.88rem;margin-bottom:6px;">
+            Sesión activa: <strong id="cloudUserEmail"></strong>
+          </p>
+          <p class="cloud-help" id="cloudLastSyncText">Sincronización automática activada.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary btn-sm" id="btnSyncNow">🔄 Sincronizar ahora</button>
+            <button type="button" class="btn-danger btn-sm" id="btnSbSignOut">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <div id="cloudMsgBox" style="margin-top:10px;font-size:0.82rem;display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL IMPORTAR CSV -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Importar tarjetas desde CSV (;)</h3>
+        <button class="btn-icon" id="btnCloseImport" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dropzone" id="dropzone">
+        <div style="font-size:1.8rem;">📄</div>
+        <strong>Arrastra tu archivo .csv aquí o haz clic para elegir</strong>
+        <p>Formato esperado: 3 columnas separadas por <code>;</code> (<code>Anverso;Reverso;Etiqueta</code>), sin encabezados.</p>
+        <input type="file" id="csvFileInput" accept=".csv,text/csv,text/plain" style="display:none;" />
+      </div>
+
+      <div class="radio-row">
+        <label>
+          <input type="radio" name="importMode" value="merge" checked />
+          Combinar con el mazo actual (omite duplicados)
+        </label>
+        <label>
+          <input type="radio" name="importMode" value="replace" />
+          Reemplazar todo el mazo
+        </label>
+      </div>
+
+      <div class="import-preview" id="importPreview"></div>
+
+      <div class="modal-footer">
+        <button class="btn-outline" id="btnCancelImport">Cancelar</button>
+        <button class="btn-primary" id="btnConfirmImport" disabled>Importar tarjetas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR TARJETA -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Editar tarjeta</h3>
+        <button class="btn-icon" id="btnCloseEdit" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <div class="field-header">
+            <label for="editFront">Anverso (HTML)</label>
+            <div class="format-bar">
+              <button type="button" data-fmt="b" data-target="editFront">&lt;b&gt;</button>
+              <button type="button" data-fmt="i" data-target="editFront">&lt;i&gt;</button>
+              <button type="button" data-fmt="br" data-target="editFront">&lt;br&gt;</button>
+            </div>
+          </div>
+          <textarea id="editFront" required></textarea>
+        </div>
+        <div class="field">
+          <div class="field-header">
+            <label for="editBack">Reverso (HTML)</label>
+            <div class="format-bar">
+              <button type="button" data-fmt="b" data-target="editBack">&lt;b&gt;</button>
+              <button type="button" data-fmt="i" data-target="editBack">&lt;i&gt;</button>
+              <button type="button" data-fmt="br" data-target="editBack">&lt;br&gt;</button>
+            </div>
+          </div>
+          <textarea id="editBack" required></textarea>
+        </div>
+        <div class="field">
+          <label for="editTag" style="display:block;margin-bottom:6px;">Etiqueta</label>
+          <input type="text" id="editTag" list="tagSuggestions" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" id="btnCancelEdit">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "ptbr_anki_deck_v1";
+      const PREFS_KEY = "ptbr_anki_prefs_v1";
+      const TOMBSTONES_KEY = "ptbr_anki_tombstones_v1";
+      const CLOUD_CFG_KEY = "ptbr_anki_supabase_cfg_v1";
+      const CLOUD_SESSION_KEY = "ptbr_anki_supabase_session_v1";
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const MIN_MS = 60 * 1000;
+
+      // Opcional: pega aquí tu URL y Publishable/Anon Key de Supabase antes de hacer push a GitHub Pages
+      // para que tu iPhone y iPad se conecten sin tener que pegar la clave manualmente.
+      // Es seguro gracias a Row Level Security (RLS) + inicio de sesión con tu correo.
+      const DEFAULT_SUPABASE_URL = "";
+      const DEFAULT_SUPABASE_ANON_KEY = "";
+
+      const SUPABASE_SETUP_SQL = `-- Ejecuta esto una vez en Supabase -> SQL Editor
+create table if not exists public.ptbr_cards (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  card_key text not null,
+  front text not null,
+  back text not null,
+  tag text not null default 'general',
+  srs jsonb not null default '{}'::jsonb,
+  deleted boolean not null default false,
+  updated_at bigint not null default 0,
+  primary key (user_id, card_key)
+);
+create index if not exists idx_ptbr_cards_user_updated on public.ptbr_cards (user_id, updated_at desc);
+alter table public.ptbr_cards enable row level security;
+drop policy if exists "ptbr_cards_owner_all" on public.ptbr_cards;
+create policy "ptbr_cards_owner_all" on public.ptbr_cards for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+create table if not exists public.ptbr_profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  prefs jsonb not null default '{}'::jsonb,
+  updated_at bigint not null default 0
+);
+alter table public.ptbr_profiles enable row level security;
+drop policy if exists "ptbr_profiles_owner_all" on public.ptbr_profiles;
+create policy "ptbr_profiles_owner_all" on public.ptbr_profiles for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);`;
+
+      // Tarjetas precargadas desde tarjetas_anki_ptbr.csv (36 tarjetas)
+      const DEFAULT_CSV = `[Corrección PT-BR - falso_amigo]<br>Intención en español: <b>todavía (aún)</b><br>Evitar: <i>todavia</i>;<b>ainda (todavia = sin embargo)</b><br><br>Ejemplo: <i>Ainda não recebemos o relatório do sensor.</i>;ptbr_error_fosil
+[Corrección PT-BR - falso_amigo]<br>Intención en español: <b>obligado (forzado)</b><br>Evitar: <i>nos vimos obligado</i>;<b>fomos forçados / tivemos que</b><br><br>Ejemplo: <i>Por isso, tivemos que parar o teste no laboratório.</i>;ptbr_error_fosil
+[Corrección PT-BR - falso_amigo]<br>Intención en español: <b>equipo (hardware / máquina)</b><br>Evitar: <i>equipe</i>;<b>equipamento (equipe = equipo de personas)</b><br><br>Ejemplo: <i>Vamos revisar a calibração do equipamento amanhã de manhã.</i>;ptbr_error_fosil
+[Corrección PT-BR - falso_amigo]<br>Intención en español: <b>aceite técnico (aceptación)</b><br>Evitar: <i>confundido con óleo (lubricante)</i>;<b>aceite técnico (aprobación / recepción formal)</b><br><br>Ejemplo: <i>Só vamos dar o aceite técnico após os testes de bancada.</i>;ptbr_error_fosil
+[Corrección PT-BR - gramatica_ser_estar]<br>Intención en español: <b>estoy cansado / está fría</b><br>Evitar: <i>eu seu cansado / e gelada</i>;<b>eu estou (tô) cansado / está (tá) gelada</b><br><br>Ejemplo: <i>Estou muito cansado, mas a comida está boa e o chope está bem gelado.</i>;ptbr_error_fosil
+[Corrección PT-BR - gramatica_futuro_perifrastico]<br>Intención en español: <b>vamos a revisar</b><br>Evitar: <i>vamos a revisar</i>;<b>vamos revisar (sin preposición 'a' entre ir + infinitivo)</b><br><br>Ejemplo: <i>Quando a gente chegar no escritório, vamos revisar o equipamento.</i>;ptbr_error_fosil
+[Corrección PT-BR - gramatica_futuro_subjuntivo]<br>Intención en español: <b>cuando lleguemos / si necesitas</b><br>Evitar: <i>quando a gente chegue / se você precisa</i>;<b>quando a gente chegar / se você precisar</b><br><br>Ejemplo: <i>Se você precisar do manual, eu te envio.</i>;ptbr_error_fosil
+[Corrección PT-BR - falso_amigo]<br>Intención en español: <b>revisar / verificar (un equipo)</b><br>Evitar: <i>pesquisar o equipamento</i>;<b>revisar / verificar / checar o equipamento</b><br><br>Ejemplo: <i>Vamos revisar o equipamento antes de liberar o sistema.</i>;ptbr_error_fosil
+[Corrección PT-BR - preposicion_regimen]<br>Intención en español: <b>antes de liberar / dentro de las especificaciones</b><br>Evitar: <i>antes liberar / dentro as especificaçao</i>;<b>antes de liberar / dentro das especificações</b><br><br>Ejemplo: <i>A calibração está dentro das especificações antes de liberar o equipamento.</i>;ptbr_error_fosil
+[Corrección PT-BR - preposicion_finalidad]<br>Intención en español: <b>para cerrar el reporte</b><br>Evitar: <i>pelo fechar o relatório</i>;<b>para encerrar (ou fechar) o relatório</b><br><br>Ejemplo: <i>Ficamos no aguardo do seu aceite técnico para encerrar o relatório.</i>;ptbr_error_fosil
+[Corrección PT-BR - falso_amigo]<br>Intención en español: <b>datos (numéricos / técnicos)</b><br>Evitar: <i>data (significa 'fecha')</i>;<b>os dados</b><br><br>Ejemplo: <i>Enviaremos os dados por e-mail amanhã de manhã.</i>;ptbr_error_fosil
+[Corrección PT-BR - ortografia_conjugacion]<br>Intención en español: <b>ellos tienen (plural de ter)</b><br>Evitar: <i>eles tem</i>;<b>eles têm (con circunflejo obligatorio en plural)</b><br><br>Ejemplo: <i>Eles têm a última versão do relatório.</i>;ptbr_error_fosil
+[Corrección PT-BR - concordancia_colectivo]<br>Intención en español: <b>el equipo va a testar</b><br>Evitar: <i>a equipo vão testar</i>;<b>a equipe vai testar (sustantivo colectivo singular)</b><br><br>Ejemplo: <i>A equipe vai testar o sensor amanhã.</i>;ptbr_error_fosil
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>reporte / informe</b>?;<b>relatório</b><br>Nota: Nunca usar 'reporte' como sustantivo en PT-BR;ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>aceptación técnica / visto bueno</b>?;"<b>aceite técnico</b><br>Nota: Sustantivo derivado de aceitar; aceite lubricante es 'óleo'";ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>pruebas de banco / laboratorio</b>?;<b>testes de bancada</b><br>Nota: Muy común en comisionamiento e ingeniería;ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>equipo (hardware / máquina)</b>?;<b>equipamento</b><br>Nota: Diferenciar siempre de 'equipe' (equipo humano);ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>revisar / inspeccionar</b>?;<b>revisar / verificar</b><br>Nota: Usar en lugar de 'pesquisar' (que significa investigar);ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>apagado / desconectado</b>?;<b>desligado / desconectado</b><br>Nota: Usar prefijo 'des-' en lugar de 'não ligado';ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>oficina</b>?;"<b>escritório</b><br>Nota: Falso amigo; el mueble es 'escrivaninha'";ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>Quedamos a la espera de su aceptación técnica</b>?;<b>Ficamos no aguardo do seu aceite técnico</b><br>Nota: Fórmula estándar profesional en correos de cierre en Brasil;ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>los datos</b>?;"<b>os dados</b><br>Nota: Siempre masculino plural; 'a data' es la fecha";ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>falla de comunicación</b>?;<b>falha de comunicação</b><br>Nota: 'Falha' es femenino en PT-BR;ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>cerrar el reporte</b>?;<b>encerrar o relatório</b><br>Nota: Más formal que 'fechar' en documentos técnicos;ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>el equipo (personas)</b>?;"<b>a equipe</b><br>Nota: Femenino singular; concuerda en singular (a equipe vai)";ptbr_vocabulario_tecnico
+[Vocabulario Técnico PT-BR]<br>¿Cómo se dice y usa en Brasil: <b>el ticket / orden de servicio</b>?;<b>o chamado</b><br>Nota: Usado en soporte técnico e IT (abrir um chamado);ptbr_vocabulario_tecnico
+[Conjugación PT-BR]<br>Verbo: <b>ter</b><br>Tiempo: Presente de Indicativo | Persona: <b>eles / vocês</b>;<b>têm</b><br><br>Ejemplo: <i>Eles têm a última versão do manual.</i>;ptbr_conjugacion
+[Conjugación PT-BR]<br>Verbo: <b>ir</b><br>Tiempo: Presente de Indicativo | Persona: <b>vocês / eles</b>;<b>vão</b><br><br>Ejemplo: <i>Vocês vão para a fábrica hoje?</i>;ptbr_conjugacion
+[Conjugación PT-BR]<br>Verbo: <b>fazer</b><br>Tiempo: Presente de Indicativo | Persona: <b>eu / ele</b>;<b>faço / faz</b><br><br>Ejemplo: <i>Eu faço o relatório e o fornecedor faz a entrega.</i>;ptbr_conjugacion
+[Falsos Amigos Críticos (Heterossemânticos)]<br>Trampa desde español: <b>obligado</b>;"<b>obrigado / forçado</b><br>'Obrigado' significa 'gracias' (y concuerda en género: obrigado/obrigada) o 'forzado por obligación legal'. Para 'me vi obligado a hacerlo', usa 'fui forçado / tive que fazer'.<br><i>Ex.: Fui forçado a reiniciar o servidor; muito obrigado pela paciência.</i>";ptbr_base_critica
+[Falsos Amigos Críticos (Heterossemânticos)]<br>Trampa desde español: <b>todavía</b>;"<b>todavia / ainda</b><br>'Todavia' en portugués significa 'sin embargo / no obstante'. Para 'todavía' (aún), usa 'ainda'.<br><i>Ex.: O equipamento chegou; todavia, ainda não fizemos o teste final.</i>";ptbr_base_critica
+[Falsos Amigos Críticos (Heterossemânticos)]<br>Trampa desde español: <b>apuntar (tomar nota)</b>;"<b>apontar / apontamento</b><br>En ingeniería en Brasil, 'apontar' significa señalar/indicar un fallo o dirigir un sensor; 'apontamento' es el registro de horas o desviaciones.<br><i>Ex.: O sensor apontou uma falha de pressão durante o turno.</i>";ptbr_base_critica
+[Falsos Amigos Críticos (Heterossemânticos)]<br>Trampa desde español: <b>exquisito (delicioso)</b>;<b>esquisito / requintado</b><br>'Esquisito' significa raro, extraño o sospechoso. Si dices que la comida está 'esquisita', ofendes al anfitrión.<br><i>Ex.: Esse ruído no motor está muito esquisito, precisamos verificar.</i>;ptbr_base_critica
+[Falsos Amigos Críticos (Heterossemânticos)]<br>Trampa desde español: <b>escritorio</b>;<b>escritório / escrivaninha</b><br>'Escritório' es la oficina (lugar de trabajo). El mueble es 'escrivaninha'.<br><i>Ex.: Amanhã estarei no escritório em São Paulo.</i>;ptbr_base_critica
+[Fonética PT-BR (Palatalización T/D + I)]<br>Trampa desde español: <b>Pronunciar T y D dentales secas como en español</b>;<b>dia, ótimo, diferente, cliente</b><br>En la mayor parte de Brasil (SP, RJ, Sul), 'ti' suena como 'chi' y 'di' como 'dji'. 'Cliente' termina en '-tchi'.<br><i>Ex.: Bom dia! O atendimento ao cliente foi ótimo.</i>;ptbr_base_critica
+[Fonética PT-BR (Nasalización -ão / -ões)]<br>Trampa desde español: <b>Pronunciar como '-on' alveolar</b>;<b>manutenção, informações, não, então</b><br>El aire debe salir simultáneamente por nariz y boca sin tocar el paladar con la punta de la lengua al final.<br><i>Ex.: Não temos todas as informações da manutenção ainda.</i>;ptbr_base_critica`;
+
+      // Estado global
+      let cards = [];
+      let tombstones = {}; // { [card_key]: updated_at_ms }
+      let prefs = {
+        theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+        activeTag: "ALL",
+        practiceAll: false,
+        ttsRate: 1.0,
+        ttsHistory: [],
+        reviewedToday: 0,
+        reviewedDate: todayKey(),
+        updated_at: 0
+      };
+
+      let cloudCfg = {
+        url: DEFAULT_SUPABASE_URL,
+        anonKey: DEFAULT_SUPABASE_ANON_KEY
+      };
+      let cloudSession = null; // { access_token, refresh_token, expires_at, user }
+      let isSyncing = false;
+      let pendingSyncAfter = false;
+      let syncDebounceTimer = null;
+      let lastSyncTime = null;
+      let hasUnsyncedChanges = false;
+
+      let studyQueue = [];
+      let sessionInitialCount = 0;
+      let sessionDoneCount = 0;
+      let currentCard = null;
+      let isFlipped = false;
+      let pendingImportCards = [];
+
+      // Utilidades
+      function todayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function uid() {
+        return "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
+      // Hash determinístico para identificar la misma tarjeta CSV en todos los dispositivos
+      function hashCardKey(str) {
+        let h1 = 0x811c9dc5;
+        let h2 = 5381;
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          h1 ^= c;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 = ((h2 << 5) + h2) ^ c;
+        }
+        return "k_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function createCardObj(front, back, tag, opts = {}) {
+        const f = front.trim();
+        const b = back.trim();
+        const t = (tag || "general").trim() || "general";
+        const isSeed = Boolean(opts.isSeed);
+        return {
+          id: uid(),
+          card_key: opts.card_key || hashCardKey(`${f}||${b}`),
+          front: f,
+          back: b,
+          tag: t,
+          updated_at: isSeed ? 0 : Date.now(),
+          srs: {
+            reps: 0,
+            interval: 0, // días
+            ease: 2.5,
+            due: Date.now(),
+            lapses: 0
+          }
+        };
+      }
+
+      // Parser CSV delimitado por ";" con soporte RFC-4180 (comillas dobles, multilínea, "" escapadas)
+      function parseSemicolonCSV(text) {
+        if (!text) return [];
+        if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+
+        const rows = [];
+        let row = [];
+        let field = "";
+        let inQuotes = false;
+        let i = 0;
+
+        while (i < text.length) {
+          const ch = text[i];
+
+          if (inQuotes) {
+            if (ch === '"') {
+              if (text[i + 1] === '"') {
+                field += '"';
+                i += 2;
+              } else {
+                inQuotes = false;
+                i++;
+              }
+            } else {
+              field += ch;
+              i++;
+            }
+          } else {
+            if (ch === '"' && field.trim().length === 0) {
+              inQuotes = true;
+              field = "";
+              i++;
+            } else if (ch === ";") {
+              row.push(field);
+              field = "";
+              i++;
+            } else if (ch === "\r" || ch === "\n") {
+              if (ch === "\r" && text[i + 1] === "\n") i++;
+              row.push(field);
+              if (row.some(c => c.trim() !== "")) rows.push(row);
+              row = [];
+              field = "";
+              i++;
+            } else {
+              field += ch;
+              i++;
+            }
+          }
+        }
+
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          if (row.some(c => c.trim() !== "")) rows.push(row);
+        }
+
+        return rows
+          .map(r => ({
+            front: (r[0] || "").trim(),
+            back: (r[1] || "").trim(),
+            tag: (r[2] || "general").trim() || "general"
+          }))
+          .filter(c => c.front || c.back);
+      }
+
+      function escapeCSVField(value) {
+        const str = String(value ?? "");
+        if (/[;"\r\n]/.test(str)) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      function exportDeckToCSV() {
+        const lines = cards.map(c =>
+          [escapeCSVField(c.front), escapeCSVField(c.back), escapeCSVField(c.tag)].join(";")
+        );
+        const csvContent = lines.join("\r\n") + "\r\n";
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "tarjetas_anki_ptbr.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exportadas ${cards.length} tarjetas a tarjetas_anki_ptbr.csv`);
+      }
+
+      // Sanitizador HTML seguro (permite <br>, <b>, <i>, <strong>, <em>, <u>, <code>, <s>, <p>, <span>, listas)
+      const ALLOWED_TAGS = new Set(["B", "STRONG", "I", "EM", "U", "BR", "P", "SPAN", "CODE", "MARK", "S", "DEL", "UL", "OL", "LI", "SUB", "SUP"]);
+      function sanitizeHTML(rawHtml) {
+        const tpl = document.createElement("template");
+        tpl.innerHTML = String(rawHtml ?? "");
+
+        function cleanNode(node) {
+          const children = Array.from(node.childNodes);
+          for (const child of children) {
+            if (child.nodeType === Node.ELEMENT_NODE) {
+              if (!ALLOWED_TAGS.has(child.tagName)) {
+                const textNode = document.createTextNode(child.textContent || "");
+                node.replaceChild(textNode, child);
+              } else {
+                for (const attr of Array.from(child.attributes)) {
+                  child.removeAttribute(attr.name);
+                }
+                cleanNode(child);
+              }
+            }
+          }
+        }
+        cleanNode(tpl.content);
+        return tpl.innerHTML;
+      }
+
+      // Persistencia
+      function loadState() {
+        try {
+          const savedTombstones = JSON.parse(localStorage.getItem(TOMBSTONES_KEY) || "null");
+          if (savedTombstones && typeof savedTombstones === "object") tombstones = savedTombstones;
+        } catch (_) {}
+
+        try {
+          const savedCfg = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "null");
+          if (savedCfg && savedCfg.url && savedCfg.anonKey) {
+            cloudCfg = {
+              url: String(savedCfg.url).trim().replace(/\/+$/, ""),
+              anonKey: String(savedCfg.anonKey).trim()
+            };
+          }
+        } catch (_) {}
+
+        // Soportar configuración rápida desde URL (?sb_url=...&sb_key=...)
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qUrl = params.get("sb_url");
+          const qKey = params.get("sb_key");
+          if (qUrl && qKey) {
+            cloudCfg = {
+              url: qUrl.trim().replace(/\/+$/, ""),
+              anonKey: qKey.trim()
+            };
+            localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+            params.delete("sb_url");
+            params.delete("sb_key");
+            const cleanQuery = params.toString();
+            const newUrl = window.location.pathname + (cleanQuery ? "?" + cleanQuery : "") + window.location.hash;
+            window.history.replaceState({}, "", newUrl);
+          }
+        } catch (_) {}
+
+        try {
+          const savedSession = JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY) || "null");
+          if (savedSession && savedSession.access_token) cloudSession = savedSession;
+        } catch (_) {}
+
+        // Capturar callback de confirmación de correo de Supabase (#access_token=...&refresh_token=...)
+        if (window.location.hash && window.location.hash.includes("access_token=")) {
+          try {
+            const hashParams = new URLSearchParams(window.location.hash.slice(1));
+            const accessToken = hashParams.get("access_token");
+            const refreshToken = hashParams.get("refresh_token");
+            const expiresIn = Number(hashParams.get("expires_in") || 3600);
+            if (accessToken && refreshToken) {
+              cloudSession = {
+                access_token: accessToken,
+                refresh_token: refreshToken,
+                expires_at: Date.now() + expiresIn * 1000,
+                user: cloudSession?.user || null
+              };
+              localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(cloudSession));
+              window.history.replaceState({}, "", window.location.pathname + window.location.search);
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+          if (savedPrefs) prefs = { ...prefs, ...savedPrefs };
+        } catch (_) {}
+
+        if (prefs.reviewedDate !== todayKey()) {
+          prefs.reviewedToday = 0;
+          prefs.reviewedDate = todayKey();
+        }
+
+        try {
+          const savedCards = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (Array.isArray(savedCards) && savedCards.length > 0) {
+            let upgraded = false;
+            cards = savedCards.map(c => {
+              const next = { ...c };
+              if (!next.card_key) {
+                next.card_key = hashCardKey(`${next.front}||${next.back}`);
+                upgraded = true;
+              }
+              if (typeof next.updated_at !== "number") {
+                next.updated_at = (next.srs && next.srs.reps > 0) ? Date.now() : 0;
+                upgraded = true;
+              }
+              return next;
+            });
+            // Agregar tarjetas nuevas de DEFAULT_CSV que no existían en versiones previas
+            const existingKeys = new Set(cards.map(c => c.card_key));
+            for (const row of parseSemicolonCSV(DEFAULT_CSV)) {
+              const ck = hashCardKey(`${row.front}||${row.back}`);
+              if (!existingKeys.has(ck) && !tombstones[ck]) {
+                cards.push(createCardObj(row.front, row.back, row.tag, { isSeed: true, card_key: ck }));
+                existingKeys.add(ck);
+                upgraded = true;
+              }
+            }
+            if (upgraded) saveCards();
+          } else {
+            cards = parseSemicolonCSV(DEFAULT_CSV).map(c => createCardObj(c.front, c.back, c.tag, { isSeed: true }));
+            saveCards();
+          }
+        } catch (_) {
+          cards = parseSemicolonCSV(DEFAULT_CSV).map(c => createCardObj(c.front, c.back, c.tag, { isSeed: true }));
+          saveCards();
+        }
+      }
+
+      function saveCards() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+      }
+
+      function saveTombstones() {
+        localStorage.setItem(TOMBSTONES_KEY, JSON.stringify(tombstones));
+      }
+
+      function savePrefs(touchTimestamp = false) {
+        if (touchTimestamp) prefs.updated_at = Date.now();
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      }
+
+      // Auto-carga de tarjetas_anki_ptbr.csv cuando se aloja en GitHub Pages / servidor HTTP
+      async function autoSyncRemoteCSV() {
+        if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+        try {
+          const res = await fetch("./tarjetas_anki_ptbr.csv", { cache: "no-cache" });
+          if (!res.ok) return;
+          const text = await res.text();
+          const parsed = parseSemicolonCSV(text);
+          if (!parsed.length) return;
+
+          const existingKeys = new Set(cards.map(c => c.card_key));
+          let added = 0;
+          for (const row of parsed) {
+            const ck = hashCardKey(`${row.front}||${row.back}`);
+            if (!existingKeys.has(ck) && !tombstones[ck]) {
+              cards.push(createCardObj(row.front, row.back, row.tag, { isSeed: true, card_key: ck }));
+              existingKeys.add(ck);
+              added++;
+            }
+          }
+
+          if (added > 0) {
+            saveCards();
+            renderTagSuggestions();
+            renderStudyFilters();
+            renderDeckList();
+            if (!isFlipped) rebuildStudyQueue();
+            showToast(`+${added} tarjetas nuevas sincronizadas desde tarjetas_anki_ptbr.csv`);
+            scheduleCloudSync();
+          }
+        } catch (_) {
+          // Offline o sin archivo remoto; continúa con copia local/caché
+        }
+      }
+
+      // =========================================================================
+      // Cliente ligero Supabase Auth + PostgREST (Offline-First, Zero-Deps)
+      // =========================================================================
+      function isCloudConfigured() {
+        return Boolean(cloudCfg.url && cloudCfg.anonKey);
+      }
+
+      function isCloudLoggedIn() {
+        return Boolean(isCloudConfigured() && cloudSession && cloudSession.access_token);
+      }
+
+      function setCloudMessage(msg, isError = false) {
+        const box = document.getElementById("cloudMsgBox");
+        if (!box) return;
+        if (!msg) {
+          box.style.display = "none";
+          box.textContent = "";
+          return;
+        }
+        box.style.display = "block";
+        box.style.color = isError ? "var(--again)" : "var(--good)";
+        box.textContent = msg;
+      }
+
+      function updateCloudUI(statusOverride = null) {
+        const dot = document.getElementById("cloudDot");
+        const label = document.getElementById("cloudBtnLabel");
+        const outView = document.getElementById("cloudLoggedOutView");
+        const inView = document.getElementById("cloudLoggedInView");
+        const emailEl = document.getElementById("cloudUserEmail");
+        const syncTextEl = document.getElementById("cloudLastSyncText");
+
+        const urlInput = document.getElementById("sbUrlInput");
+        const keyInput = document.getElementById("sbKeyInput");
+        if (urlInput && !urlInput.value && cloudCfg.url) urlInput.value = cloudCfg.url;
+        if (keyInput && !keyInput.value && cloudCfg.anonKey) keyInput.value = cloudCfg.anonKey;
+
+        dot.className = "cloud-dot";
+        if (!isCloudConfigured()) {
+          label.textContent = "☁️ Nube";
+        } else if (!isCloudLoggedIn()) {
+          label.textContent = "☁️ Iniciar sesión";
+        } else if (statusOverride === "syncing" || isSyncing) {
+          dot.classList.add("syncing");
+          label.textContent = "🔄 Sincronizando…";
+        } else if (statusOverride === "error") {
+          dot.classList.add("error");
+          label.textContent = "☁️ Error sync";
+        } else if (!navigator.onLine || hasUnsyncedChanges) {
+          dot.classList.add("pending");
+          label.textContent = navigator.onLine ? "☁️ Pendiente" : "☁️ Offline";
+        } else {
+          dot.classList.add("online");
+          label.textContent = "☁️ Sincronizado";
+        }
+
+        if (isCloudLoggedIn()) {
+          outView.style.display = "none";
+          inView.style.display = "block";
+          emailEl.textContent = cloudSession.user?.email || "Usuario autenticado";
+          if (lastSyncTime) {
+            syncTextEl.textContent = `Última sincronización: ${new Date(lastSyncTime).toLocaleTimeString()} · ${cards.length} tarjetas.`;
+          } else {
+            syncTextEl.textContent = navigator.onLine
+              ? "Conectado · Sincronización automática activa."
+              : "Sin conexión · Los repasos se guardan localmente y subirán al reconectar.";
+          }
+        } else {
+          outView.style.display = "block";
+          inView.style.display = "none";
+        }
+      }
+
+      function buildPublicHeaders() {
+        const headers = {
+          "Content-Type": "application/json",
+          "apikey": cloudCfg.anonKey
+        };
+        if (cloudCfg.anonKey.startsWith("eyJ")) {
+          headers["Authorization"] = `Bearer ${cloudCfg.anonKey}`;
+        }
+        return headers;
+      }
+
+      function buildAuthHeaders(extra = {}) {
+        return {
+          "Content-Type": "application/json",
+          "apikey": cloudCfg.anonKey,
+          "Authorization": `Bearer ${cloudSession.access_token}`,
+          ...extra
+        };
+      }
+
+      async function ensureValidSession() {
+        if (!isCloudLoggedIn()) return false;
+        const now = Date.now();
+        if (cloudSession.expires_at && cloudSession.expires_at - 60000 > now && cloudSession.user?.id) {
+          return true;
+        }
+        if (cloudSession.refresh_token && (!cloudSession.expires_at || cloudSession.expires_at - 60000 <= now)) {
+          try {
+            const res = await fetch(`${cloudCfg.url}/auth/v1/token?grant_type=refresh_token`, {
+              method: "POST",
+              headers: buildPublicHeaders(),
+              body: JSON.stringify({ refresh_token: cloudSession.refresh_token })
+            });
+            if (!res.ok) {
+              if (res.status === 400 || res.status === 401) {
+                cloudSession = null;
+                localStorage.removeItem(CLOUD_SESSION_KEY);
+                updateCloudUI();
+              }
+              return false;
+            }
+            const data = await res.json();
+            cloudSession = {
+              access_token: data.access_token,
+              refresh_token: data.refresh_token || cloudSession.refresh_token,
+              expires_at: Date.now() + Number(data.expires_in || 3600) * 1000,
+              user: data.user || cloudSession.user
+            };
+            localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(cloudSession));
+          } catch (_) {
+            return false;
+          }
+        }
+
+        if (!cloudSession.user?.id) {
+          try {
+            const uRes = await fetch(`${cloudCfg.url}/auth/v1/user`, { headers: buildAuthHeaders() });
+            if (uRes.ok) {
+              cloudSession.user = await uRes.json();
+              localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(cloudSession));
+            }
+          } catch (_) {}
+        }
+        return Boolean(cloudSession?.user?.id);
+      }
+
+      async function supabaseSignUp(email, password) {
+        if (!isCloudConfigured()) {
+          setCloudMessage("Primero guarda la Project URL y Publishable/Anon Key arriba.", true);
+          return;
+        }
+        setCloudMessage("Creando cuenta…");
+        try {
+          const cleanRedirect = window.location.origin !== "null"
+            ? window.location.origin + window.location.pathname
+            : "";
+          const endpoint = cleanRedirect
+            ? `${cloudCfg.url}/auth/v1/signup?redirect_to=${encodeURIComponent(cleanRedirect)}`
+            : `${cloudCfg.url}/auth/v1/signup`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: buildPublicHeaders(),
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.msg || data.error_description || data.message || "No se pudo crear la cuenta.");
+          }
+          if (data.access_token) {
+            cloudSession = {
+              access_token: data.access_token,
+              refresh_token: data.refresh_token,
+              expires_at: Date.now() + Number(data.expires_in || 3600) * 1000,
+              user: data.user
+            };
+            localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(cloudSession));
+            setCloudMessage("¡Cuenta creada y sesión iniciada!");
+            updateCloudUI();
+            await syncWithCloud({ silent: false });
+          } else {
+            setCloudMessage("Cuenta registrada. Revisa tu correo para confirmar la cuenta y luego pulsa Iniciar sesión.");
+          }
+        } catch (err) {
+          setCloudMessage(err.message || "Error al registrar usuario.", true);
+        }
+      }
+
+      async function supabaseSignIn(email, password) {
+        if (!isCloudConfigured()) {
+          setCloudMessage("Primero guarda la Project URL y Publishable/Anon Key arriba.", true);
+          return;
+        }
+        setCloudMessage("Iniciando sesión…");
+        try {
+          const res = await fetch(`${cloudCfg.url}/auth/v1/token?grant_type=password`, {
+            method: "POST",
+            headers: buildPublicHeaders(),
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.msg || data.error_description || data.message || "Credenciales inválidas.");
+          }
+          cloudSession = {
+            access_token: data.access_token,
+            refresh_token: data.refresh_token,
+            expires_at: Date.now() + Number(data.expires_in || 3600) * 1000,
+            user: data.user
+          };
+          localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(cloudSession));
+          setCloudMessage("¡Sesión iniciada! Sincronizando tus tarjetas…");
+          updateCloudUI();
+          await syncWithCloud({ silent: false });
+        } catch (err) {
+          setCloudMessage(err.message || "Error al iniciar sesión.", true);
+        }
+      }
+
+      async function supabaseSignOut() {
+        if (isCloudLoggedIn()) {
+          try {
+            await fetch(`${cloudCfg.url}/auth/v1/logout`, {
+              method: "POST",
+              headers: buildAuthHeaders()
+            });
+          } catch (_) {}
+        }
+        cloudSession = null;
+        lastSyncTime = null;
+        localStorage.removeItem(CLOUD_SESSION_KEY);
+        setCloudMessage("Sesión cerrada en este dispositivo.");
+        updateCloudUI();
+      }
+
+      function scheduleCloudSync() {
+        hasUnsyncedChanges = true;
+        updateCloudUI();
+        if (!isCloudLoggedIn() || !navigator.onLine) return;
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = setTimeout(() => {
+          syncWithCloud({ silent: true });
+        }, 700);
+      }
+
+      async function syncWithCloud({ silent = true } = {}) {
+        if (!isCloudLoggedIn()) return;
+        if (!navigator.onLine) {
+          updateCloudUI();
+          return;
+        }
+        if (isSyncing) {
+          pendingSyncAfter = true;
+          return;
+        }
+
+        isSyncing = true;
+        updateCloudUI("syncing");
+
+        try {
+          const valid = await ensureValidSession();
+          if (!valid) throw new Error("Sesión expirada. Vuelve a iniciar sesión.");
+          const userId = cloudSession.user.id;
+
+          // 1. Obtener tarjetas remotas
+          const cardsRes = await fetch(
+            `${cloudCfg.url}/rest/v1/ptbr_cards?select=card_key,front,back,tag,srs,deleted,updated_at&order=updated_at.asc`,
+            { headers: buildAuthHeaders() }
+          );
+          if (!cardsRes.ok) {
+            const errBody = await cardsRes.json().catch(() => ({}));
+            if (cardsRes.status === 404 || String(errBody.code) === "42P01") {
+              throw new Error("Faltan las tablas en Supabase. Usa el botón '📋 Copiar SQL de tablas' y ejecútalo en el SQL Editor.");
+            }
+            throw new Error(errBody.message || `Error HTTP ${cardsRes.status} al leer ptbr_cards.`);
+          }
+          const remoteRows = await cardsRes.json();
+          const remoteMap = new Map(remoteRows.map(r => [r.card_key, r]));
+
+          const localMap = new Map(cards.map(c => [c.card_key, c]));
+          const allKeys = new Set([
+            ...localMap.keys(),
+            ...Object.keys(tombstones),
+            ...remoteMap.keys()
+          ]);
+
+          const mergedCards = [];
+          const toUpsert = [];
+          let localDeckChanged = false;
+
+          for (const key of allKeys) {
+            const localCard = localMap.get(key) || null;
+            const localDelTs = tombstones[key] || null;
+            const localUpdated = localDelTs !== null
+              ? localDelTs
+              : (localCard ? Number(localCard.updated_at || 0) : -1);
+            const localDeleted = localDelTs !== null && (!localCard || localDelTs >= Number(localCard.updated_at || 0));
+
+            const remote = remoteMap.get(key) || null;
+            const remoteUpdated = remote ? Number(remote.updated_at || 0) : -1;
+
+            if (!remote) {
+              // Solo existe localmente -> subir a Supabase
+              if (localDeleted) {
+                toUpsert.push({
+                  user_id: userId,
+                  card_key: key,
+                  front: "",
+                  back: "",
+                  tag: "deleted",
+                  srs: {},
+                  deleted: true,
+                  updated_at: localUpdated
+                });
+              } else if (localCard) {
+                mergedCards.push(localCard);
+                toUpsert.push({
+                  user_id: userId,
+                  card_key: key,
+                  front: localCard.front,
+                  back: localCard.back,
+                  tag: localCard.tag,
+                  srs: localCard.srs,
+                  deleted: false,
+                  updated_at: Number(localCard.updated_at || 0)
+                });
+              }
+            } else if (remoteUpdated > localUpdated) {
+              // Remoto es más reciente -> adoptar estado remoto
+              localDeckChanged = true;
+              if (remote.deleted) {
+                tombstones[key] = remoteUpdated;
+              } else {
+                delete tombstones[key];
+                mergedCards.push({
+                  id: localCard?.id || uid(),
+                  card_key: key,
+                  front: remote.front,
+                  back: remote.back,
+                  tag: remote.tag || "general",
+                  updated_at: remoteUpdated,
+                  srs: {
+                    reps: Number(remote.srs?.reps || 0),
+                    interval: Number(remote.srs?.interval || 0),
+                    ease: Number(remote.srs?.ease || 2.5),
+                    due: Number(remote.srs?.due || Date.now()),
+                    lapses: Number(remote.srs?.lapses || 0)
+                  }
+                });
+              }
+            } else if (localUpdated > remoteUpdated) {
+              // Local es más reciente -> conservar local y subir a Supabase
+              if (localDeleted) {
+                toUpsert.push({
+                  user_id: userId,
+                  card_key: key,
+                  front: "",
+                  back: "",
+                  tag: "deleted",
+                  srs: {},
+                  deleted: true,
+                  updated_at: localUpdated
+                });
+              } else if (localCard) {
+                mergedCards.push(localCard);
+                toUpsert.push({
+                  user_id: userId,
+                  card_key: key,
+                  front: localCard.front,
+                  back: localCard.back,
+                  tag: localCard.tag,
+                  srs: localCard.srs,
+                  deleted: false,
+                  updated_at: localUpdated
+                });
+              }
+            } else {
+              // Mismo timestamp
+              if (remote.deleted || localDeleted) {
+                tombstones[key] = Math.max(remoteUpdated, localUpdated);
+              } else if (localCard) {
+                mergedCards.push(localCard);
+              } else {
+                localDeckChanged = true;
+                mergedCards.push({
+                  id: uid(),
+                  card_key: key,
+                  front: remote.front,
+                  back: remote.back,
+                  tag: remote.tag || "general",
+                  updated_at: remoteUpdated,
+                  srs: {
+                    reps: Number(remote.srs?.reps || 0),
+                    interval: Number(remote.srs?.interval || 0),
+                    ease: Number(remote.srs?.ease || 2.5),
+                    due: Number(remote.srs?.due || Date.now()),
+                    lapses: Number(remote.srs?.lapses || 0)
+                  }
+                });
+              }
+            }
+          }
+
+          if (toUpsert.length > 0) {
+            const upRes = await fetch(`${cloudCfg.url}/rest/v1/ptbr_cards?on_conflict=user_id,card_key`, {
+              method: "POST",
+              headers: buildAuthHeaders({ "Prefer": "resolution=merge-duplicates,return=minimal" }),
+              body: JSON.stringify(toUpsert)
+            });
+            if (!upRes.ok) {
+              const errUp = await upRes.json().catch(() => ({}));
+              throw new Error(errUp.message || `Error HTTP ${upRes.status} al guardar tarjetas.`);
+            }
+          }
+
+          // 2. Sincronizar preferencias e historial de pronunciación (ptbr_profiles)
+          const profRes = await fetch(
+            `${cloudCfg.url}/rest/v1/ptbr_profiles?select=prefs,updated_at&limit=1`,
+            { headers: buildAuthHeaders() }
+          );
+          if (profRes.ok) {
+            const profRows = await profRes.json();
+            const remoteProf = profRows[0] || null;
+            const localProfTs = Number(prefs.updated_at || 0);
+            const remoteProfTs = remoteProf ? Number(remoteProf.updated_at || 0) : -1;
+
+            let shouldPushProfile = !remoteProf || localProfTs > remoteProfTs;
+
+            if (remoteProf && remoteProf.prefs) {
+              const rp = remoteProf.prefs;
+              // Unir historial de pronunciación sin perder frases
+              const mergedHist = Array.from(new Set([
+                ...(remoteProfTs >= localProfTs ? (rp.ttsHistory || []) : (prefs.ttsHistory || [])),
+                ...(remoteProfTs >= localProfTs ? (prefs.ttsHistory || []) : (rp.ttsHistory || []))
+              ])).slice(0, 8);
+
+              // Conservar el mayor conteo de repasos de hoy entre dispositivos
+              const today = todayKey();
+              let mergedReviewedToday = prefs.reviewedDate === today ? Number(prefs.reviewedToday || 0) : 0;
+              if (rp.reviewedDate === today) {
+                const remoteRev = Number(rp.reviewedToday || 0);
+                if (remoteRev > mergedReviewedToday) {
+                  mergedReviewedToday = remoteRev;
+                } else if (mergedReviewedToday > remoteRev) {
+                  shouldPushProfile = true;
+                }
+              }
+
+              if (remoteProfTs > localProfTs) {
+                if (rp.ttsRate) prefs.ttsRate = rp.ttsRate;
+                if (rp.theme) prefs.theme = rp.theme;
+                prefs.updated_at = remoteProfTs;
+              }
+              prefs.ttsHistory = mergedHist;
+              prefs.reviewedDate = today;
+              prefs.reviewedToday = mergedReviewedToday;
+              savePrefs(false);
+              renderTheme();
+              renderSpeedToggle();
+              renderTtsHistory();
+            }
+
+            if (shouldPushProfile) {
+              const pushTs = Math.max(Date.now(), localProfTs);
+              prefs.updated_at = pushTs;
+              savePrefs(false);
+              await fetch(`${cloudCfg.url}/rest/v1/ptbr_profiles?on_conflict=user_id`, {
+                method: "POST",
+                headers: buildAuthHeaders({ "Prefer": "resolution=merge-duplicates,return=minimal" }),
+                body: JSON.stringify([{
+                  user_id: userId,
+                  prefs: {
+                    theme: prefs.theme,
+                    ttsRate: prefs.ttsRate,
+                    ttsHistory: prefs.ttsHistory,
+                    reviewedToday: prefs.reviewedToday,
+                    reviewedDate: prefs.reviewedDate
+                  },
+                  updated_at: pushTs
+                }])
+              });
+            }
+          }
+
+          cards = mergedCards;
+          saveCards();
+          saveTombstones();
+
+          hasUnsyncedChanges = false;
+          lastSyncTime = Date.now();
+
+          if (localDeckChanged) {
+            renderTagSuggestions();
+            renderStudyFilters();
+            renderDeckList();
+            if (!isFlipped) rebuildStudyQueue();
+            else renderStatsAndProgress();
+          } else {
+            renderStatsAndProgress();
+          }
+
+          isSyncing = false;
+          updateCloudUI();
+          if (!silent) {
+            setCloudMessage(`Sincronización completa (${cards.length} tarjetas al día).`);
+            showToast("☁️ Sincronizado con Supabase");
+          }
+        } catch (err) {
+          isSyncing = false;
+          updateCloudUI("error");
+          if (!silent) {
+            setCloudMessage(err.message || "Error de sincronización.", true);
+            showToast(err.message || "Error al sincronizar con Supabase");
+          }
+        } finally {
+          if (pendingSyncAfter) {
+            pendingSyncAfter = false;
+            scheduleCloudSync();
+          }
+        }
+      }
+
+      // Algoritmo SRS tipo Anki (SM-2 adaptado)
+      function simulateRating(srs, grade) {
+        let { reps, interval, ease, lapses } = srs;
+        const now = Date.now();
+
+        if (grade === 1) {
+          // Otra vez
+          return {
+            reps: 0,
+            interval: 0,
+            ease: Math.max(1.3, +(ease - 0.2).toFixed(2)),
+            due: now + 10 * MIN_MS,
+            lapses: lapses + 1,
+            label: "< 10 min",
+            requeue: true
+          };
+        }
+
+        if (grade === 2) {
+          // Difícil
+          const nextInterval = reps === 0 ? 0.5 : Math.max(1, Math.round(interval * 1.2));
+          return {
+            reps: reps + 1,
+            interval: nextInterval,
+            ease: Math.max(1.3, +(ease - 0.15).toFixed(2)),
+            due: now + nextInterval * DAY_MS,
+            lapses,
+            label: formatInterval(nextInterval),
+            requeue: false
+          };
+        }
+
+        if (grade === 3) {
+          // Bien
+          let nextInterval;
+          if (reps === 0) nextInterval = 1;
+          else if (reps === 1) nextInterval = 3;
+          else nextInterval = Math.max(1, Math.round(interval * ease));
+          return {
+            reps: reps + 1,
+            interval: nextInterval,
+            ease,
+            due: now + nextInterval * DAY_MS,
+            lapses,
+            label: formatInterval(nextInterval),
+            requeue: false
+          };
+        }
+
+        // Fácil (grade === 4)
+        let nextInterval;
+        if (reps === 0) nextInterval = 4;
+        else if (reps === 1) nextInterval = 6;
+        else nextInterval = Math.max(2, Math.round(interval * ease * 1.3));
+        return {
+          reps: reps + 1,
+          interval: nextInterval,
+          ease: +(ease + 0.15).toFixed(2),
+          due: now + nextInterval * DAY_MS,
+          lapses,
+          label: formatInterval(nextInterval),
+          requeue: false
+        };
+      }
+
+      function formatInterval(days) {
+        if (days < 1) {
+          const hrs = Math.max(1, Math.round(days * 24));
+          return `${hrs} h`;
+        }
+        if (days === 1) return "1 día";
+        if (days < 30) return `${days} días`;
+        const months = +(days / 30).toFixed(1);
+        return `${months} mes${months === 1 ? "" : "es"}`;
+      }
+
+      function formatDueStatus(srs) {
+        if (!srs || srs.reps === 0) return "Nueva";
+        const diff = srs.due - Date.now();
+        if (diff <= 0) return "Pendiente ahora";
+        const days = diff / DAY_MS;
+        return `En ${formatInterval(days < 1 ? days : Math.ceil(days))}`;
+      }
+
+      // Colores y etiquetas
+      function tagClass(tag) {
+        if (tag === "ptbr_error_fosil") return "tag-error";
+        if (tag === "ptbr_vocabulario_tecnico") return "tag-vocab";
+        if (tag === "ptbr_base_critica") return "tag-base";
+        if (tag === "ptbr_conjugacion") return "tag-conj";
+        return "tag-other";
+      }
+
+      function getAllTags() {
+        const order = ["ptbr_error_fosil", "ptbr_vocabulario_tecnico", "ptbr_conjugacion", "ptbr_base_critica"];
+        const set = new Set(cards.map(c => c.tag));
+        const ordered = order.filter(t => set.has(t));
+        const rest = Array.from(set).filter(t => !order.includes(t)).sort();
+        return [...ordered, ...rest];
+      }
+
+      // Construcción de cola de estudio
+      function rebuildStudyQueue() {
+        const now = Date.now();
+        const filtered = prefs.activeTag === "ALL"
+          ? cards
+          : cards.filter(c => c.tag === prefs.activeTag);
+
+        const queue = prefs.practiceAll
+          ? [...filtered]
+          : filtered.filter(c => (c.srs?.due ?? 0) <= now);
+
+        // Orden: vencidas primero (más antiguas primero), luego nuevas
+        queue.sort((a, b) => (a.srs?.due ?? 0) - (b.srs?.due ?? 0));
+
+        studyQueue = queue;
+        sessionInitialCount = queue.length;
+        sessionDoneCount = 0;
+        loadNextCard();
+      }
+
+      function loadNextCard() {
+        stopSpeech();
+        isFlipped = false;
+        const card3d = document.getElementById("card3d");
+        card3d.classList.remove("is-flipped");
+        document.getElementById("btnReveal").style.display = "inline-flex";
+        document.getElementById("ratingGrid").style.display = "none";
+
+        if (studyQueue.length === 0) {
+          currentCard = null;
+          document.getElementById("cardWrapper").style.display = "none";
+          document.getElementById("emptyState").style.display = "block";
+        } else {
+          currentCard = studyQueue[0];
+          document.getElementById("cardWrapper").style.display = "block";
+          document.getElementById("emptyState").style.display = "none";
+
+          document.getElementById("cardFrontContent").innerHTML = sanitizeHTML(currentCard.front);
+          document.getElementById("cardBackContent").innerHTML = sanitizeHTML(currentCard.back);
+
+          const frontTag = document.getElementById("cardFrontTag");
+          const backTag = document.getElementById("cardBackTag");
+          frontTag.textContent = currentCard.tag;
+          backTag.textContent = currentCard.tag;
+          frontTag.className = "tag-badge " + tagClass(currentCard.tag);
+          backTag.className = "tag-badge " + tagClass(currentCard.tag);
+
+          const meta = `Repasos: ${currentCard.srs.reps} · Facilidad: ${Math.round(currentCard.srs.ease * 100)}%`;
+          document.getElementById("cardMetaFront").textContent = meta;
+          document.getElementById("cardMetaBack").textContent = meta;
+
+          document.getElementById("intAgain").textContent = simulateRating(currentCard.srs, 1).label;
+          document.getElementById("intHard").textContent = simulateRating(currentCard.srs, 2).label;
+          document.getElementById("intGood").textContent = simulateRating(currentCard.srs, 3).label;
+          document.getElementById("intEasy").textContent = simulateRating(currentCard.srs, 4).label;
+        }
+
+        renderStatsAndProgress();
+      }
+
+      function flipCard() {
+        if (!currentCard) return;
+        isFlipped = !isFlipped;
+        if (!isFlipped) stopSpeech();
+        document.getElementById("card3d").classList.toggle("is-flipped", isFlipped);
+        if (isFlipped) {
+          document.getElementById("btnReveal").style.display = "none";
+          document.getElementById("ratingGrid").style.display = "grid";
+        }
+      }
+
+      // Síntesis de voz PT-BR (Web Speech API)
+      let cachedPtBrVoice = null;
+      let isSpeaking = false;
+      let activeSpeechSource = null; // "card" | "sandbox"
+
+      function resolvePtBrVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return null;
+        const ptBr = voices.filter(v => /^pt[-_]BR$/i.test(v.lang));
+        if (ptBr.length) {
+          return (
+            ptBr.find(v => /google|microsoft|natural|luciana|francisca|antonio/i.test(v.name)) ||
+            ptBr[0]
+          );
+        }
+        return voices.find(v => /^pt\b/i.test(v.lang)) || null;
+      }
+
+      function updateVoiceBadge() {
+        const badge = document.getElementById("ttsVoiceBadge");
+        if (!badge) return;
+        if (!("speechSynthesis" in window)) {
+          badge.textContent = "Voz no soportada en este navegador";
+          return;
+        }
+        const v = cachedPtBrVoice || resolvePtBrVoice();
+        badge.textContent = v ? `Voz: ${v.name} (${v.lang})` : "Voz: pt-BR (predeterminada)";
+      }
+
+      if ("speechSynthesis" in window) {
+        cachedPtBrVoice = resolvePtBrVoice();
+        window.speechSynthesis.onvoiceschanged = () => {
+          cachedPtBrVoice = resolvePtBrVoice();
+          updateVoiceBadge();
+        };
+      }
+
+      function extractPortugueseText(backHtml) {
+        const tpl = document.createElement("template");
+        tpl.innerHTML = sanitizeHTML(backHtml);
+        const root = tpl.content;
+
+        const cleanSegment = (txt) => txt
+          .replace(/^\s*(?:Ex\.?|Exemplo|Ejemplo)\s*:\s*/i, "")
+          .replace(/\s*\([^)]*\)/g, "")
+          .replace(/\s*\/\s*/g, ", ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        const parts = [];
+
+        // 1. Respuesta principal en <b> / <strong>
+        for (const el of root.querySelectorAll("b, strong")) {
+          const t = cleanSegment(el.textContent || "");
+          if (t) parts.push(t);
+        }
+
+        // 2. Frases de ejemplo en <i> / <em> tras "Ejemplo:" / "Ex.:" o que inician con "Ex.:"
+        for (const el of root.querySelectorAll("i, em")) {
+          const raw = (el.textContent || "").trim();
+          const prevText =
+            el.previousSibling && el.previousSibling.nodeType === Node.TEXT_NODE
+              ? el.previousSibling.textContent
+              : "";
+          const isExample =
+            /^\s*(?:Ex\.?|Exemplo|Ejemplo)\s*:/i.test(raw) ||
+            /(?:Ex\.?|Exemplo|Ejemplo)\s*:\s*$/i.test(prevText);
+          if (isExample) {
+            const t = cleanSegment(raw);
+            if (t && !parts.includes(t)) parts.push(t);
+          }
+        }
+
+        if (parts.length > 0) return parts.join(". ");
+
+        // Fallback para tarjetas personalizadas sin <b> ni <i>
+        return (root.textContent || "")
+          .replace(/Nota\s*:.*$/im, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function setSpeakingUI(active, source = null) {
+        isSpeaking = active;
+        activeSpeechSource = active ? source : null;
+
+        const cardBtn = document.getElementById("btnSpeakPtBr");
+        if (cardBtn) {
+          const cardActive = active && source === "card";
+          cardBtn.classList.toggle("speaking", cardActive);
+          cardBtn.textContent = cardActive ? "⏹ Detener" : "🔊 Escuchar PT-BR";
+        }
+
+        const sandboxBtn = document.getElementById("btnSpeakSandbox");
+        if (sandboxBtn) {
+          const sandboxActive = active && source === "sandbox";
+          sandboxBtn.classList.toggle("speaking", sandboxActive);
+          sandboxBtn.textContent = sandboxActive ? "⏹ Detener" : "🔊 Reproducir PT-BR";
+        }
+      }
+
+      function stopSpeech() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        setSpeakingUI(false, null);
+      }
+
+      function renderSpeedToggle() {
+        const rate = Number(prefs.ttsRate) === 0.75 ? 0.75 : 1;
+        document.querySelectorAll(".speed-btn").forEach(btn => {
+          btn.classList.toggle("active", Number(btn.dataset.rate) === rate);
+        });
+      }
+
+      function speakPtBrText(text, source = "card", forceRestart = false) {
+        if (!("speechSynthesis" in window)) {
+          showToast("Tu navegador no soporta síntesis de voz (Web Speech API).");
+          return;
+        }
+        if (isSpeaking && activeSpeechSource === source && !forceRestart) {
+          stopSpeech();
+          return;
+        }
+
+        const clean = String(text || "").trim();
+        if (!clean) {
+          showToast("Escribe o pega algún texto en portugués para reproducir.");
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = "pt-BR";
+        utter.rate = Number(prefs.ttsRate) === 0.75 ? 0.75 : 1.0;
+        const voice = cachedPtBrVoice || resolvePtBrVoice();
+        if (voice) utter.voice = voice;
+
+        utter.onstart = () => setSpeakingUI(true, source);
+        utter.onend = () => setSpeakingUI(false, null);
+        utter.onerror = () => setSpeakingUI(false, null);
+
+        setSpeakingUI(true, source);
+        window.speechSynthesis.speak(utter);
+      }
+
+      function speakCurrentCard(forceRestart = false) {
+        if (!currentCard) return;
+        const textToRead = extractPortugueseText(currentCard.back);
+        if (!textToRead) {
+          showToast("No se encontró texto en portugués para reproducir.");
+          return;
+        }
+        speakPtBrText(textToRead, "card", forceRestart);
+      }
+
+      function addToTtsHistory(text) {
+        const clean = String(text || "").trim();
+        if (!clean) return;
+        const list = Array.isArray(prefs.ttsHistory) ? prefs.ttsHistory : [];
+        prefs.ttsHistory = [clean, ...list.filter(item => item !== clean)].slice(0, 8);
+        savePrefs(true);
+        renderTtsHistory();
+        scheduleCloudSync();
+      }
+
+      function renderTtsHistory() {
+        const section = document.getElementById("ttsHistorySection");
+        const container = document.getElementById("ttsHistoryList");
+        if (!section || !container) return;
+        const list = Array.isArray(prefs.ttsHistory) ? prefs.ttsHistory : [];
+        if (list.length === 0) {
+          section.style.display = "none";
+          return;
+        }
+        section.style.display = "block";
+        container.innerHTML = "";
+        for (const phrase of list) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "phrase-chip";
+          btn.textContent = phrase.length > 75 ? phrase.slice(0, 75) + "…" : phrase;
+          btn.title = phrase;
+          btn.addEventListener("click", () => {
+            document.getElementById("ttsSandboxInput").value = phrase;
+            speakPtBrText(phrase, "sandbox", true);
+          });
+          container.appendChild(btn);
+        }
+      }
+
+      function speakSandbox(forceRestart = false) {
+        const text = (document.getElementById("ttsSandboxInput")?.value || "").trim();
+        if (!text) {
+          showToast("Escribe o pega una frase en portugués primero.");
+          return;
+        }
+        if (isSpeaking && activeSpeechSource === "sandbox" && !forceRestart) {
+          stopSpeech();
+          return;
+        }
+        addToTtsHistory(text);
+        speakPtBrText(text, "sandbox", true);
+      }
+
+      function gradeCurrentCard(grade) {
+        if (!currentCard || !isFlipped) return;
+        const result = simulateRating(currentCard.srs, grade);
+        currentCard.srs = {
+          reps: result.reps,
+          interval: result.interval,
+          ease: result.ease,
+          due: result.due,
+          lapses: result.lapses
+        };
+        currentCard.updated_at = Date.now();
+
+        prefs.reviewedToday += 1;
+        prefs.reviewedDate = todayKey();
+        saveCards();
+        savePrefs(true);
+        scheduleCloudSync();
+
+        studyQueue.shift();
+        if (result.requeue) {
+          // Reinsertar unas tarjetas más adelante para practicarla de nuevo en esta sesión
+          const insertIdx = Math.min(2, studyQueue.length);
+          studyQueue.splice(insertIdx, 0, currentCard);
+        } else {
+          sessionDoneCount += 1;
+        }
+
+        renderStudyFilters();
+        loadNextCard();
+      }
+
+      // Render UI
+      function renderTheme() {
+        document.documentElement.setAttribute("data-theme", prefs.theme);
+        document.getElementById("btnTheme").textContent = prefs.theme === "dark" ? "☀️" : "🌙";
+        const metaTheme = document.getElementById("metaThemeColor");
+        if (metaTheme) {
+          metaTheme.setAttribute("content", prefs.theme === "dark" ? "#161b22" : "#ffffff");
+        }
+      }
+
+      function renderStudyFilters() {
+        const container = document.getElementById("studyTagFilters");
+        const tags = getAllTags();
+        if (prefs.activeTag !== "ALL" && !tags.includes(prefs.activeTag)) {
+          prefs.activeTag = "ALL";
+        }
+
+        const now = Date.now();
+        const countFor = (tag) => {
+          const subset = tag === "ALL" ? cards : cards.filter(c => c.tag === tag);
+          return prefs.practiceAll ? subset.length : subset.filter(c => (c.srs?.due ?? 0) <= now).length;
+        };
+
+        const chips = [
+          { value: "ALL", label: "Todas", count: countFor("ALL") },
+          ...tags.map(t => ({ value: t, label: t, count: countFor(t) }))
+        ];
+
+        container.innerHTML = "";
+        for (const ch of chips) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (prefs.activeTag === ch.value ? " active" : "");
+          btn.innerHTML = `${escapeText(ch.label)} <span class="count">${ch.count}</span>`;
+          btn.addEventListener("click", () => {
+            prefs.activeTag = ch.value;
+            savePrefs();
+            renderStudyFilters();
+            rebuildStudyQueue();
+          });
+          container.appendChild(btn);
+        }
+
+        document.getElementById("chkPracticeAll").checked = prefs.practiceAll;
+      }
+
+      function renderStatsAndProgress() {
+        const now = Date.now();
+        const filtered = prefs.activeTag === "ALL"
+          ? cards
+          : cards.filter(c => c.tag === prefs.activeTag);
+
+        const dueCount = filtered.filter(c => (c.srs?.due ?? 0) <= now).length;
+        const masteredCount = filtered.filter(c => (c.srs?.interval ?? 0) >= 7).length;
+
+        document.getElementById("statDue").textContent = dueCount;
+        document.getElementById("statReviewed").textContent = prefs.reviewedToday;
+        document.getElementById("statMastered").textContent = masteredCount;
+        document.getElementById("statTotal").textContent = filtered.length;
+
+        const pct = sessionInitialCount === 0
+          ? 100
+          : Math.min(100, Math.round((sessionDoneCount / sessionInitialCount) * 100));
+
+        document.getElementById("progressFill").style.width = `${pct}%`;
+        document.getElementById("progressPct").textContent = `${pct}%`;
+        document.getElementById("progressLabel").textContent = sessionInitialCount === 0
+          ? "Sin pendientes en esta sesión"
+          : `Progreso de la sesión: ${sessionDoneCount} / ${sessionInitialCount} completadas (${studyQueue.length} restantes)`;
+      }
+
+      function renderTagSuggestions() {
+        const dl = document.getElementById("tagSuggestions");
+        const tags = Array.from(new Set(["ptbr_error_fosil", "ptbr_vocabulario_tecnico", "ptbr_base_critica", ...getAllTags()]));
+        dl.innerHTML = tags.map(t => `<option value="${escapeAttr(t)}"></option>`).join("");
+
+        const manageSelect = document.getElementById("manageTagFilter");
+        const prevVal = manageSelect.value || "ALL";
+        manageSelect.innerHTML = `<option value="ALL">Todas las etiquetas (${cards.length})</option>` +
+          getAllTags().map(t => {
+            const cnt = cards.filter(c => c.tag === t).length;
+            return `<option value="${escapeAttr(t)}">${escapeText(t)} (${cnt})</option>`;
+          }).join("");
+        manageSelect.value = tags.includes(prevVal) || prevVal === "ALL" ? prevVal : "ALL";
+      }
+
+      function renderDeckList() {
+        const q = (document.getElementById("manageSearch").value || "").trim().toLowerCase();
+        const tagFilter = document.getElementById("manageTagFilter").value || "ALL";
+
+        const filtered = cards.filter(c => {
+          if (tagFilter !== "ALL" && c.tag !== tagFilter) return false;
+          if (!q) return true;
+          return (
+            c.front.toLowerCase().includes(q) ||
+            c.back.toLowerCase().includes(q) ||
+            c.tag.toLowerCase().includes(q)
+          );
+        });
+
+        document.getElementById("manageCount").textContent = `Mostrando ${filtered.length} de ${cards.length} tarjetas`;
+        const list = document.getElementById("deckList");
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No se encontraron tarjetas con ese filtro.</div>`;
+          return;
+        }
+
+        list.innerHTML = "";
+        for (const card of filtered) {
+          const item = document.createElement("div");
+          item.className = "deck-item";
+          item.innerHTML = `
+            <div>
+              <div class="deck-col-label">Anverso</div>
+              <div class="deck-html">${sanitizeHTML(card.front)}</div>
+            </div>
+            <div>
+              <div class="deck-col-label">Reverso</div>
+              <div class="deck-html">${sanitizeHTML(card.back)}</div>
+            </div>
+            <div class="deck-item-meta">
+              <span class="tag-badge ${tagClass(card.tag)}">${escapeText(card.tag)}</span>
+              <span class="due-text">${formatDueStatus(card.srs)}</span>
+              <div class="item-actions">
+                <button class="btn-outline btn-sm" data-edit="${card.id}">Editar</button>
+                <button class="btn-danger btn-sm" data-del="${card.id}">Eliminar</button>
+              </div>
+            </div>
+          `;
+          list.appendChild(item);
+        }
+      }
+
+      function escapeText(str) {
+        return String(str).replace(/[&<>"']/g, s => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[s]));
+      }
+
+      function escapeAttr(str) {
+        return escapeText(str);
+      }
+
+      function showToast(msg) {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+
+      // Inserción rápida de etiquetas HTML en textareas
+      function insertFormatTag(textareaId, tag) {
+        const ta = document.getElementById(textareaId);
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+        const selected = ta.value.slice(start, end);
+        let insert = "";
+        if (tag === "br") {
+          insert = "<br>";
+        } else {
+          insert = `<${tag}>${selected || "texto"}</${tag}>`;
+        }
+        ta.value = ta.value.slice(0, start) + insert + ta.value.slice(end);
+        ta.focus();
+        ta.dispatchEvent(new Event("input"));
+      }
+
+      function refreshAllViews() {
+        renderTagSuggestions();
+        renderStudyFilters();
+        renderDeckList();
+        rebuildStudyQueue();
+      }
+
+      // Eventos
+      function bindEvents() {
+        // Tabs
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            stopSpeech();
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+            if (btn.dataset.tab === "manage") renderDeckList();
+          });
+        });
+
+        // Tema
+        document.getElementById("btnTheme").addEventListener("click", () => {
+          prefs.theme = prefs.theme === "dark" ? "light" : "dark";
+          savePrefs(true);
+          renderTheme();
+          scheduleCloudSync();
+        });
+
+        // Estudio: volteo, audio TTS y calificaciones
+        document.getElementById("cardScene").addEventListener("click", flipCard);
+        document.getElementById("btnReveal").addEventListener("click", flipCard);
+        document.getElementById("ttsBar").addEventListener("click", (e) => e.stopPropagation());
+        document.getElementById("btnSpeakPtBr").addEventListener("click", (e) => {
+          e.stopPropagation();
+          speakCurrentCard(false);
+        });
+        document.querySelectorAll(".speed-btn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            prefs.ttsRate = Number(btn.dataset.rate);
+            savePrefs(true);
+            renderSpeedToggle();
+            scheduleCloudSync();
+            if (isSpeaking) {
+              if (activeSpeechSource === "sandbox") speakSandbox(true);
+              else speakCurrentCard(true);
+            }
+          });
+        });
+
+        // Laboratorio de Pronunciación PT-BR
+        document.getElementById("btnSpeakSandbox").addEventListener("click", () => speakSandbox(false));
+        document.getElementById("btnClearSandbox").addEventListener("click", () => {
+          stopSpeech();
+          const ta = document.getElementById("ttsSandboxInput");
+          ta.value = "";
+          ta.focus();
+        });
+        document.getElementById("ttsSandboxInput").addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            speakSandbox(true);
+          }
+        });
+        document.querySelectorAll("#quickPhrases .phrase-chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const phrase = btn.dataset.phrase || "";
+            document.getElementById("ttsSandboxInput").value = phrase;
+            speakPtBrText(phrase, "sandbox", true);
+          });
+        });
+        document.getElementById("btnClearHistory").addEventListener("click", () => {
+          prefs.ttsHistory = [];
+          savePrefs(true);
+          renderTtsHistory();
+          scheduleCloudSync();
+          showToast("Historial de pronunciación borrado");
+        });
+        document.querySelectorAll(".rate-btn").forEach(btn => {
+          btn.addEventListener("click", () => gradeCurrentCard(Number(btn.dataset.grade)));
+        });
+
+        // Atajos de teclado en modo Estudio
+        document.addEventListener("keydown", (e) => {
+          const activeTag = document.activeElement?.tagName;
+          if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+          if (!document.getElementById("tab-study").classList.contains("active")) return;
+          if (document.querySelector(".modal-backdrop.open")) return;
+
+          if (e.code === "Space" || e.code === "Enter") {
+            if (currentCard) {
+              e.preventDefault();
+              flipCard();
+            }
+          } else if (isFlipped && ["1", "2", "3", "4"].includes(e.key)) {
+            e.preventDefault();
+            gradeCurrentCard(Number(e.key));
+          } else if (isFlipped && currentCard && (e.key === "r" || e.key === "R" || e.key === "s" || e.key === "S")) {
+            e.preventDefault();
+            speakCurrentCard(true);
+          }
+        });
+
+        // Práctica libre
+        document.getElementById("chkPracticeAll").addEventListener("change", (e) => {
+          prefs.practiceAll = e.target.checked;
+          savePrefs();
+          renderStudyFilters();
+          rebuildStudyQueue();
+        });
+
+        document.getElementById("btnEnablePractice").addEventListener("click", () => {
+          prefs.practiceAll = true;
+          savePrefs();
+          renderStudyFilters();
+          rebuildStudyQueue();
+        });
+
+        document.getElementById("btnSwitchAll").addEventListener("click", () => {
+          prefs.activeTag = "ALL";
+          savePrefs();
+          renderStudyFilters();
+          rebuildStudyQueue();
+        });
+
+        // Gestionar mazo
+        document.getElementById("manageSearch").addEventListener("input", renderDeckList);
+        document.getElementById("manageTagFilter").addEventListener("change", renderDeckList);
+
+        document.getElementById("deckList").addEventListener("click", (e) => {
+          const editId = e.target.dataset?.edit;
+          const delId = e.target.dataset?.del;
+          if (editId) {
+            const card = cards.find(c => c.id === editId);
+            if (!card) return;
+            document.getElementById("editId").value = card.id;
+            document.getElementById("editFront").value = card.front;
+            document.getElementById("editBack").value = card.back;
+            document.getElementById("editTag").value = card.tag;
+            document.getElementById("editModal").classList.add("open");
+          } else if (delId) {
+            if (!confirm("¿Eliminar esta tarjeta del mazo?")) return;
+            const target = cards.find(c => c.id === delId);
+            if (target && target.card_key) {
+              tombstones[target.card_key] = Date.now();
+              saveTombstones();
+            }
+            cards = cards.filter(c => c.id !== delId);
+            saveCards();
+            refreshAllViews();
+            scheduleCloudSync();
+            showToast("Tarjeta eliminada");
+          }
+        });
+
+        document.getElementById("btnResetProgress").addEventListener("click", () => {
+          if (!confirm("¿Reiniciar el progreso de repaso de todas las tarjetas?")) return;
+          const now = Date.now();
+          cards.forEach(c => {
+            c.srs = { reps: 0, interval: 0, ease: 2.5, due: now, lapses: 0 };
+            c.updated_at = now;
+          });
+          prefs.reviewedToday = 0;
+          saveCards();
+          savePrefs(true);
+          refreshAllViews();
+          scheduleCloudSync();
+          showToast("Progreso SRS reiniciado");
+        });
+
+        document.getElementById("btnRestoreDefaults").addEventListener("click", () => {
+          if (!confirm("¿Restaurar las 36 tarjetas PT-BR base? Se reemplazarán las tarjetas actuales.")) return;
+          const now = Date.now();
+          for (const c of cards) {
+            if (c.card_key) tombstones[c.card_key] = now;
+          }
+          cards = parseSemicolonCSV(DEFAULT_CSV).map(c => {
+            const obj = createCardObj(c.front, c.back, c.tag);
+            delete tombstones[obj.card_key];
+            obj.updated_at = now + 1;
+            return obj;
+          });
+          saveTombstones();
+          saveCards();
+          refreshAllViews();
+          scheduleCloudSync();
+          showToast(`Mazo PT-BR base restaurado (${cards.length} tarjetas)`);
+        });
+
+        // Crear tarjeta + vista previa en vivo
+        const updateCreatePreview = () => {
+          const f = document.getElementById("newFront").value.trim();
+          const b = document.getElementById("newBack").value.trim();
+          document.getElementById("previewFront").innerHTML = f
+            ? sanitizeHTML(f)
+            : `<span style="color:var(--text-muted)">Escribe en el anverso para ver el formato...</span>`;
+          document.getElementById("previewBack").innerHTML = b
+            ? sanitizeHTML(b)
+            : `<span style="color:var(--text-muted)">Escribe en el reverso para ver el formato...</span>`;
+        };
+        document.getElementById("newFront").addEventListener("input", updateCreatePreview);
+        document.getElementById("newBack").addEventListener("input", updateCreatePreview);
+
+        document.querySelectorAll(".format-bar button").forEach(btn => {
+          btn.addEventListener("click", () => insertFormatTag(btn.dataset.target, btn.dataset.fmt));
+        });
+
+        document.getElementById("createForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const front = document.getElementById("newFront").value.trim();
+          const back = document.getElementById("newBack").value.trim();
+          const tag = document.getElementById("newTag").value.trim() || "general";
+          if (!front || !back) return;
+
+          const newCard = createCardObj(front, back, tag);
+          delete tombstones[newCard.card_key];
+          saveTombstones();
+          cards.unshift(newCard);
+          saveCards();
+          document.getElementById("newFront").value = "";
+          document.getElementById("newBack").value = "";
+          updateCreatePreview();
+          refreshAllViews();
+          scheduleCloudSync();
+          showToast("Tarjeta agregada al mazo");
+        });
+
+        // Modal Editar
+        const closeEdit = () => document.getElementById("editModal").classList.remove("open");
+        document.getElementById("btnCloseEdit").addEventListener("click", closeEdit);
+        document.getElementById("btnCancelEdit").addEventListener("click", closeEdit);
+        document.getElementById("editModal").addEventListener("click", (e) => {
+          if (e.target.id === "editModal") closeEdit();
+        });
+
+        document.getElementById("editForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const id = document.getElementById("editId").value;
+          const card = cards.find(c => c.id === id);
+          if (!card) return;
+          card.front = document.getElementById("editFront").value.trim();
+          card.back = document.getElementById("editBack").value.trim();
+          card.tag = document.getElementById("editTag").value.trim() || "general";
+          card.updated_at = Date.now();
+          saveCards();
+          closeEdit();
+          refreshAllViews();
+          scheduleCloudSync();
+          showToast("Tarjeta actualizada");
+        });
+
+        // Exportar CSV
+        document.getElementById("btnExportCSV").addEventListener("click", exportDeckToCSV);
+
+        // Modal Importar CSV
+        const importModal = document.getElementById("importModal");
+        const dropzone = document.getElementById("dropzone");
+        const fileInput = document.getElementById("csvFileInput");
+        const previewEl = document.getElementById("importPreview");
+        const btnConfirmImport = document.getElementById("btnConfirmImport");
+
+        const resetImportModal = () => {
+          pendingImportCards = [];
+          fileInput.value = "";
+          previewEl.style.display = "none";
+          previewEl.innerHTML = "";
+          btnConfirmImport.disabled = true;
+        };
+
+        const closeImport = () => {
+          importModal.classList.remove("open");
+          resetImportModal();
+        };
+
+        document.getElementById("btnOpenImport").addEventListener("click", () => {
+          resetImportModal();
+          importModal.classList.add("open");
+        });
+        document.getElementById("btnCloseImport").addEventListener("click", closeImport);
+        document.getElementById("btnCancelImport").addEventListener("click", closeImport);
+        importModal.addEventListener("click", (e) => {
+          if (e.target.id === "importModal") closeImport();
+        });
+
+        const handleCSVFile = (file) => {
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const parsed = parseSemicolonCSV(String(reader.result || ""));
+            pendingImportCards = parsed;
+            if (parsed.length === 0) {
+              previewEl.style.display = "block";
+              previewEl.innerHTML = `<span style="color:var(--again);">No se detectaron tarjetas válidas en el archivo. Verifica que use <code>;</code> como delimitador.</span>`;
+              btnConfirmImport.disabled = true;
+              return;
+            }
+            const sample = parsed.slice(0, 3).map((c, idx) =>
+              `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">
+                <strong>#${idx + 1} [${escapeText(c.tag)}]</strong><br>
+                <span>${sanitizeHTML(c.front)}</span>
+              </div>`
+            ).join("");
+            previewEl.style.display = "block";
+            previewEl.innerHTML = `<strong>Archivo listo:</strong> ${escapeText(file.name)} · <strong>${parsed.length}</strong> tarjetas detectadas.${sample}`;
+            btnConfirmImport.disabled = false;
+          };
+          reader.readAsText(file, "UTF-8");
+        };
+
+        dropzone.addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", (e) => handleCSVFile(e.target.files[0]));
+        dropzone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          dropzone.classList.add("dragover");
+        });
+        dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+        dropzone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("dragover");
+          handleCSVFile(e.dataTransfer.files[0]);
+        });
+
+        btnConfirmImport.addEventListener("click", () => {
+          if (pendingImportCards.length === 0) return;
+          const mode = document.querySelector('input[name="importMode"]:checked').value;
+          const now = Date.now();
+          if (mode === "replace") {
+            for (const c of cards) {
+              if (c.card_key) tombstones[c.card_key] = now;
+            }
+            cards = pendingImportCards.map(c => {
+              const obj = createCardObj(c.front, c.back, c.tag);
+              delete tombstones[obj.card_key];
+              obj.updated_at = now + 1;
+              return obj;
+            });
+            saveTombstones();
+            showToast(`Mazo reemplazado con ${cards.length} tarjetas`);
+          } else {
+            const existingKeys = new Set(cards.map(c => c.card_key || hashCardKey(`${c.front}||${c.back}`)));
+            let added = 0;
+            for (const c of pendingImportCards) {
+              const key = hashCardKey(`${c.front}||${c.back}`);
+              if (!existingKeys.has(key)) {
+                delete tombstones[key];
+                cards.push(createCardObj(c.front, c.back, c.tag, { card_key: key }));
+                existingKeys.add(key);
+                added++;
+              }
+            }
+            saveTombstones();
+            showToast(`Importadas ${added} tarjetas nuevas (${pendingImportCards.length - added} duplicadas omitidas)`);
+          }
+          saveCards();
+          closeImport();
+          refreshAllViews();
+          scheduleCloudSync();
+        });
+
+        // Modal Sincronización Supabase
+        const cloudModal = document.getElementById("cloudModal");
+        const closeCloud = () => {
+          cloudModal.classList.remove("open");
+          setCloudMessage("");
+        };
+        document.getElementById("btnOpenCloud").addEventListener("click", () => {
+          document.getElementById("sbUrlInput").value = cloudCfg.url || "";
+          document.getElementById("sbKeyInput").value = cloudCfg.anonKey || "";
+          updateCloudUI();
+          cloudModal.classList.add("open");
+        });
+        document.getElementById("btnCloseCloud").addEventListener("click", closeCloud);
+        cloudModal.addEventListener("click", (e) => {
+          if (e.target.id === "cloudModal") closeCloud();
+        });
+
+        document.getElementById("btnSaveSbConfig").addEventListener("click", () => {
+          const url = document.getElementById("sbUrlInput").value.trim().replace(/\/+$/, "");
+          const anonKey = document.getElementById("sbKeyInput").value.trim();
+          if (!url || !anonKey) {
+            setCloudMessage("Ingresa tanto la Project URL como la Publishable / Anon Key.", true);
+            return;
+          }
+          cloudCfg = { url, anonKey };
+          localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+          updateCloudUI();
+          setCloudMessage("Conexión guardada en este dispositivo. Ahora inicia sesión o crea tu cuenta.");
+        });
+
+        document.getElementById("btnCopySql").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(SUPABASE_SETUP_SQL);
+            showToast("SQL copiado al portapapeles");
+            setCloudMessage("SQL copiado. Pégalo en Supabase → SQL Editor → Run.");
+          } catch (_) {
+            showToast("Revisa el archivo supabase_setup.sql del proyecto");
+          }
+        });
+
+        document.getElementById("btnCopyMobileLink").addEventListener("click", async () => {
+          const url = document.getElementById("sbUrlInput").value.trim().replace(/\/+$/, "") || cloudCfg.url;
+          const anonKey = document.getElementById("sbKeyInput").value.trim() || cloudCfg.anonKey;
+          if (!url || !anonKey) {
+            setCloudMessage("Guarda primero tu Project URL y Key para generar el enlace móvil.", true);
+            return;
+          }
+          if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
+            setCloudMessage("Abre primero la app desde tu URL de GitHub Pages para generar el enlace móvil.", true);
+            return;
+          }
+          const base = window.location.origin + window.location.pathname;
+          const mobileUrl = `${base}?sb_url=${encodeURIComponent(url)}&sb_key=${encodeURIComponent(anonKey)}`;
+          try {
+            await navigator.clipboard.writeText(mobileUrl);
+            showToast("Enlace para iPhone / iPad copiado");
+            setCloudMessage("Enlace copiado. Ábrelo en tu iPhone o iPad para autoconfigurar Supabase.");
+          } catch (_) {
+            setCloudMessage(mobileUrl);
+          }
+        });
+
+        document.getElementById("btnSbSignIn").addEventListener("click", () => {
+          const email = document.getElementById("sbEmail").value.trim();
+          const pass = document.getElementById("sbPassword").value;
+          if (!email || !pass) {
+            setCloudMessage("Escribe tu correo y contraseña.", true);
+            return;
+          }
+          supabaseSignIn(email, pass);
+        });
+
+        document.getElementById("btnSbSignUp").addEventListener("click", () => {
+          const email = document.getElementById("sbEmail").value.trim();
+          const pass = document.getElementById("sbPassword").value;
+          if (!email || pass.length < 6) {
+            setCloudMessage("Ingresa un correo válido y una contraseña de al menos 6 caracteres.", true);
+            return;
+          }
+          supabaseSignUp(email, pass);
+        });
+
+        document.getElementById("btnSyncNow").addEventListener("click", () => {
+          syncWithCloud({ silent: false });
+        });
+
+        document.getElementById("btnSbSignOut").addEventListener("click", () => {
+          supabaseSignOut();
+        });
+
+        // Reconexión automática y sincronización al despertar pantalla en iOS / iPadOS
+        window.addEventListener("online", () => {
+          updateCloudUI();
+          syncWithCloud({ silent: true });
+        });
+        window.addEventListener("offline", () => updateCloudUI());
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible" && isCloudLoggedIn()) {
+            syncWithCloud({ silent: true });
+          }
+        });
+      }
+
+      // Registro de Service Worker (PWA instalable offline)
+      function registerPWA() {
+        if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+          });
+        }
+      }
+
+      // Inicializar
+      loadState();
+      renderTheme();
+      renderSpeedToggle();
+      updateVoiceBadge();
+      renderTtsHistory();
+      updateCloudUI();
+      bindEvents();
+      refreshAllViews();
+      registerPWA();
+      autoSyncRemoteCSV().then(() => {
+        if (isCloudLoggedIn()) syncWithCloud({ silent: true });
+      });
+    })();
+  </script>
+</body>
+</html>
