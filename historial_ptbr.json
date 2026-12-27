@@ -297,6 +297,105 @@
       ],
       "proximo_foco": "Ficha 2 de modo fundamentos: Pretérito Perfeito (pasado puntual regular e irregular)",
       "fecha_registro": "2026-12-09T19:49:35"
+    },
+    {
+      "fecha": "2026-12-27",
+      "nivel_objetivo": "B2",
+      "skill_map": {
+        "gramatica_contraste": 2,
+        "lectura_inferencia": 2,
+        "escritura_corporativa": 2,
+        "produccion_oral": 1,
+        "comprension_auditiva": 2
+      },
+      "errores_fosiles": [
+        {
+          "tipo": "conjugacion_pasado",
+          "esp": "yo llegué / yo verifiqué (1.ª persona -AR)",
+          "ptbr_erroneo": "eu chegou / eu verificou",
+          "ptbr_correcto": "eu cheguei / eu verifiquei (-ei con ajuste gu/qu)",
+          "ejemplo_contexto": "Ontem eu cheguei na planta cedo e verifiquei os cabos.",
+          "ultima_vez": "2026-12-27",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "conjugacion_pasado",
+          "esp": "el sistema abrió (3.ª singular -IR)",
+          "ptbr_erroneo": "o sistema abriou",
+          "ptbr_correcto": "o sistema abriu (terminación -iu, nunca -iou)",
+          "ejemplo_contexto": "O sensor apontou uma falha e o sistema abriu um alerta.",
+          "ultima_vez": "2026-12-27",
+          "veces_detectado": 1
+        },
+        {
+          "tipo": "conjugacion_pasado",
+          "esp": "ellos hicieron / yo comencé",
+          "ptbr_erroneo": "eles fizaram / eu començ",
+          "ptbr_correcto": "eles fizeram / eu comecei (sin 'n' y ç -> c ante 'e')",
+          "ejemplo_contexto": "Os técnicos fizeram os testes e eu comecei o comissionamento.",
+          "ultima_vez": "2026-12-27",
+          "veces_detectado": 1
+        }
+      ],
+      "vocabulario_tecnico": [
+        {
+          "ptbr": "a inspeção final",
+          "esp": "la inspección final",
+          "nota": "Femenino; terminación -ção",
+          "fecha_agregado": "2026-12-27"
+        },
+        {
+          "ptbr": "a resposta",
+          "esp": "la respuesta",
+          "nota": "Siempre con 's' antes de 'p' (no 'reposta')",
+          "fecha_agregado": "2026-12-27"
+        }
+      ],
+      "reglas_aprendidas": [
+        {
+          "bloque": "A - Conjugación",
+          "titulo": "Pretérito Perfeito Regular e Irregulares Base",
+          "regla": "Regulares: -AR (-ei/-ou/-amos/-aram), -ER (-i/-eu/-emos/-eram), -IR (-i/-iu/-imos/-iram). En 1.ª persona -AR: c->qu, g->gu, ç->c antes de -ei. Irregulares clave: ser/ir (fui/foi/fomos/foram), estar (estive/esteve/estivemos/estiveram), ter (tive/teve/tivemos/tiveram), fazer (fiz/fez/fizemos/fizeram).",
+          "ejemplo": "Nós fomos à planta cedo, o cliente fez a inspeção e eu comecei o teste.",
+          "fecha_agregado": "2026-12-27"
+        }
+      ],
+      "conjugaciones_clave": [
+        {
+          "verbo": "fazer",
+          "tiempo": "Pretérito Perfeito",
+          "persona": "eu / ele / eles",
+          "forma": "fiz / fez / fizeram",
+          "ejemplo": "Eu fiz a calibração, o cliente fez a inspeção e eles fizeram os testes.",
+          "fecha_agregado": "2026-12-27"
+        },
+        {
+          "verbo": "ir / ser",
+          "tiempo": "Pretérito Perfeito",
+          "persona": "eu / ele / nós / eles",
+          "forma": "fui / foi / fomos / foram",
+          "ejemplo": "Nós fomos à planta cedo e a gente foi para o escritório depois.",
+          "fecha_agregado": "2026-12-27"
+        },
+        {
+          "verbo": "começar",
+          "tiempo": "Pretérito Perfeito",
+          "persona": "eu",
+          "forma": "comecei",
+          "ejemplo": "Eu comecei o teste imediatamente após receber os dados.",
+          "fecha_agregado": "2026-12-27"
+        },
+        {
+          "verbo": "abrir",
+          "tiempo": "Pretérito Perfeito",
+          "persona": "ele / você",
+          "forma": "abriu",
+          "ejemplo": "O sistema abriu um alerta durante a leitura.",
+          "fecha_agregado": "2026-12-27"
+        }
+      ],
+      "proximo_foco": "Ficha 3 de modo fundamentos: Pretérito Imperfeito (descripciones y hábitos en pasado)",
+      "fecha_registro": "2026-12-27T15:29:38"
     }
   ],
   "skill_map_actual": {
@@ -423,6 +522,33 @@
       "ejemplo_contexto": "A equipe vai testar o sensor amanhã.",
       "ultima_vez": "2026-12-09",
       "veces_detectado": 1
+    },
+    {
+      "tipo": "conjugacion_pasado",
+      "esp": "yo llegué / yo verifiqué (1.ª persona -AR)",
+      "ptbr_erroneo": "eu chegou / eu verificou",
+      "ptbr_correcto": "eu cheguei / eu verifiquei (-ei con ajuste gu/qu)",
+      "ejemplo_contexto": "Ontem eu cheguei na planta cedo e verifiquei os cabos.",
+      "ultima_vez": "2026-12-27",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "conjugacion_pasado",
+      "esp": "el sistema abrió (3.ª singular -IR)",
+      "ptbr_erroneo": "o sistema abriou",
+      "ptbr_correcto": "o sistema abriu (terminación -iu, nunca -iou)",
+      "ejemplo_contexto": "O sensor apontou uma falha e o sistema abriu um alerta.",
+      "ultima_vez": "2026-12-27",
+      "veces_detectado": 1
+    },
+    {
+      "tipo": "conjugacion_pasado",
+      "esp": "ellos hicieron / yo comencé",
+      "ptbr_erroneo": "eles fizaram / eu començ",
+      "ptbr_correcto": "eles fizeram / eu comecei (sin 'n' y ç -> c ante 'e')",
+      "ejemplo_contexto": "Os técnicos fizeram os testes e eu comecei o comissionamento.",
+      "ultima_vez": "2026-12-27",
+      "veces_detectado": 1
     }
   ],
   "vocabulario_tecnico_acumulado": [
@@ -503,6 +629,18 @@
       "esp": "el ticket / orden de servicio",
       "nota": "Usado en soporte técnico e IT (abrir um chamado)",
       "fecha_agregado": "2026-12-09"
+    },
+    {
+      "ptbr": "a inspeção final",
+      "esp": "la inspección final",
+      "nota": "Femenino; terminación -ção",
+      "fecha_agregado": "2026-12-27"
+    },
+    {
+      "ptbr": "a resposta",
+      "esp": "la respuesta",
+      "nota": "Siempre con 's' antes de 'p' (no 'reposta')",
+      "fecha_agregado": "2026-12-27"
     }
   ],
   "reglas_aprendidas_acumuladas": [
@@ -512,6 +650,13 @@
       "regla": "En PT-BR operativo se usan 4 personas: eu, você/ele/a gente, nós, vocês/eles. La 3.ª plural termina en -m (-am, -em), nunca en -n. Irregulares clave: ser (sou/é/somos/são), estar (estou/está/estamos/estão), ter (tenho/tem/temos/têm), ir (vou/vai/vamos/vão), fazer (faço/faz/fazemos/fazem).",
       "ejemplo": "Nós temos duas peças em estoque, mas o fornecedor faz a entrega na sexta.",
       "fecha_agregado": "2026-12-09"
+    },
+    {
+      "bloque": "A - Conjugación",
+      "titulo": "Pretérito Perfeito Regular e Irregulares Base",
+      "regla": "Regulares: -AR (-ei/-ou/-amos/-aram), -ER (-i/-eu/-emos/-eram), -IR (-i/-iu/-imos/-iram). En 1.ª persona -AR: c->qu, g->gu, ç->c antes de -ei. Irregulares clave: ser/ir (fui/foi/fomos/foram), estar (estive/esteve/estivemos/estiveram), ter (tive/teve/tivemos/tiveram), fazer (fiz/fez/fizemos/fizeram).",
+      "ejemplo": "Nós fomos à planta cedo, o cliente fez a inspeção e eu comecei o teste.",
+      "fecha_agregado": "2026-12-27"
     }
   ],
   "conjugaciones_clave_acumuladas": [
@@ -538,6 +683,38 @@
       "forma": "faço / faz",
       "ejemplo": "Eu faço o relatório e o fornecedor faz a entrega.",
       "fecha_agregado": "2026-12-09"
+    },
+    {
+      "verbo": "fazer",
+      "tiempo": "Pretérito Perfeito",
+      "persona": "eu / ele / eles",
+      "forma": "fiz / fez / fizeram",
+      "ejemplo": "Eu fiz a calibração, o cliente fez a inspeção e eles fizeram os testes.",
+      "fecha_agregado": "2026-12-27"
+    },
+    {
+      "verbo": "ir / ser",
+      "tiempo": "Pretérito Perfeito",
+      "persona": "eu / ele / nós / eles",
+      "forma": "fui / foi / fomos / foram",
+      "ejemplo": "Nós fomos à planta cedo e a gente foi para o escritório depois.",
+      "fecha_agregado": "2026-12-27"
+    },
+    {
+      "verbo": "começar",
+      "tiempo": "Pretérito Perfeito",
+      "persona": "eu",
+      "forma": "comecei",
+      "ejemplo": "Eu comecei o teste imediatamente após receber os dados.",
+      "fecha_agregado": "2026-12-27"
+    },
+    {
+      "verbo": "abrir",
+      "tiempo": "Pretérito Perfeito",
+      "persona": "ele / você",
+      "forma": "abriu",
+      "ejemplo": "O sistema abriu um alerta durante a leitura.",
+      "fecha_agregado": "2026-12-27"
     }
   ]
 }

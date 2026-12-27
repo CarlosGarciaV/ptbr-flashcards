@@ -1,5 +1,5 @@
 # Panel de Progreso — Portugués Brasileño (PT-BR)
-*Última actualización: 2026-12-09 19:49 | Sesiones registradas: 4*
+*Última actualización: 2026-12-27 15:29 | Sesiones registradas: 5*
 
 ## 1. Mapa de Habilidades Actual (Escala 0–4)
 | Dimensión | Nivel | Barra |
@@ -10,7 +10,7 @@
 | Producción Oral | `1/4` | `█░░░` |
 | Comprensión Auditiva | `2/4` | `██░░` |
 
-> **Próximo foco recomendado:** Ficha 2 de modo fundamentos: Pretérito Perfeito (pasado puntual regular e irregular)
+> **Próximo foco recomendado:** Ficha 3 de modo fundamentos: Pretérito Imperfeito (descripciones y hábitos en pasado)
 
 ## 2. Errores Fósiles Prioritarios (Interferencia ES -> PT-BR)
 | Tipo | Trampa Español | Error Detectado | Forma Natural PT-BR | Recurrencia |
@@ -28,6 +28,9 @@
 | falso_amigo | datos (numéricos / técnicos) | ~~data (significa 'fecha')~~ | **os dados** | 1x |
 | ortografia_conjugacion | ellos tienen (plural de ter) | ~~eles tem~~ | **eles têm (con circunflejo obligatorio en plural)** | 1x |
 | concordancia_colectivo | el equipo va a testar | ~~a equipo vão testar~~ | **a equipe vai testar (sustantivo colectivo singular)** | 1x |
+| conjugacion_pasado | yo llegué / yo verifiqué (1.ª persona -AR) | ~~eu chegou / eu verificou~~ | **eu cheguei / eu verifiquei (-ei con ajuste gu/qu)** | 1x |
+| conjugacion_pasado | el sistema abrió (3.ª singular -IR) | ~~o sistema abriou~~ | **o sistema abriu (terminación -iu, nunca -iou)** | 1x |
+| conjugacion_pasado | ellos hicieron / yo comencé | ~~eles fizaram / eu començ~~ | **eles fizeram / eu comecei (sin 'n' y ç -> c ante 'e')** | 1x |
 
 ## 3. Glosario Técnico y Corporativo Acumulado
 | Término PT-BR | Equivalente Español | Contexto de Uso |
@@ -45,3 +48,5 @@
 | **encerrar o relatório** | cerrar el reporte | Más formal que 'fechar' en documentos técnicos |
 | **a equipe** | el equipo (personas) | Femenino singular; concuerda en singular (a equipe vai) |
 | **o chamado** | el ticket / orden de servicio | Usado en soporte técnico e IT (abrir um chamado) |
+| **a inspeção final** | la inspección final | Femenino; terminación -ção |
+| **a resposta** | la respuesta | Siempre con 's' antes de 'p' (no 'reposta') |
