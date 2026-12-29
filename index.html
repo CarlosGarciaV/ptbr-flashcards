@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="PT-BR Anki" />
-  <meta name="description" content="Flashcards tipo Anki y laboratorio de pronunciación PT-BR con repetición espaciada y sincronización en la nube." />
+  <meta name="description" content="Flashcards tipo Anki y laboratorio de pronunciación PT-BR con repetición espaciada, filtros por contexto y sincronización en la nube." />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
@@ -43,8 +43,14 @@
       --tag-base-fg: #b45309;
       --tag-conj-bg: #dcfce7;
       --tag-conj-fg: #15803d;
+      --tag-surv-bg: #ccfbf1;
+      --tag-surv-fg: #0f766e;
       --tag-other-bg: #e9d5ff;
       --tag-other-fg: #6b21a8;
+
+      --ctx-bg: #e0e7ff;
+      --ctx-fg: #3730a3;
+      --ctx-border: #c7d2fe;
 
       --radius: 16px;
       --radius-sm: 10px;
@@ -81,8 +87,14 @@
       --tag-base-fg: #fcd34d;
       --tag-conj-bg: rgba(34, 197, 94, 0.2);
       --tag-conj-fg: #86efac;
+      --tag-surv-bg: rgba(20, 184, 166, 0.2);
+      --tag-surv-fg: #5eead4;
       --tag-other-bg: rgba(168, 85, 247, 0.2);
       --tag-other-fg: #d8b4fe;
+
+      --ctx-bg: rgba(99, 102, 241, 0.2);
+      --ctx-fg: #a5b4fc;
+      --ctx-border: rgba(129, 140, 248, 0.35);
     }
 
     * {
@@ -249,6 +261,7 @@
       gap: 4px;
       margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -281,11 +294,33 @@
     /* Filter Bar */
     .toolbar {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 2px;
     }
 
     .tag-filters {
@@ -314,6 +349,12 @@
       color: var(--primary);
     }
 
+    .chip.chip-ctx.active {
+      border-color: var(--ctx-border);
+      background: var(--ctx-bg);
+      color: var(--ctx-fg);
+    }
+
     .chip .count {
       font-size: 0.74rem;
       padding: 1px 6px;
@@ -325,6 +366,17 @@
     .chip.active .count {
       background: var(--primary);
       color: #fff;
+    }
+
+    .chip.chip-ctx.active .count {
+      background: var(--ctx-fg);
+      color: var(--bg-elevated);
+    }
+
+    .context-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
     }
 
     .study-mode-toggle {
@@ -403,7 +455,15 @@
       transition: width 0.35s ease;
     }
 
-    /* Tag Badge */
+    /* Tag & Context Badges */
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .tag-badge {
       display: inline-flex;
       align-items: center;
@@ -416,9 +476,23 @@
 
     .tag-error { background: var(--tag-error-bg); color: var(--tag-error-fg); }
     .tag-vocab { background: var(--tag-vocab-bg); color: var(--tag-vocab-fg); }
-    .tag-base  { background: var(--tag-base-bg);  color: var(--tag-base-fg); }
-    .tag-conj  { background: var(--tag-conj-bg);  color: var(--tag-conj-fg); }
+    .tag-base { background: var(--tag-base-bg); color: var(--tag-base-fg); }
+    .tag-conj { background: var(--tag-conj-bg); color: var(--tag-conj-fg); }
+    .tag-surv { background: var(--tag-surv-bg); color: var(--tag-surv-fg); }
     .tag-other { background: var(--tag-other-bg); color: var(--tag-other-fg); }
+
+    .ctx-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--ctx-bg);
+      color: var(--ctx-fg);
+      border: 1px solid var(--ctx-border);
+    }
 
     /* Cloud Sync Status Button & Modal */
     .cloud-dot {
@@ -518,6 +592,7 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .card-content {
@@ -734,9 +809,9 @@
     }
 
     .rate-again { background: var(--again-soft); color: var(--again); border-color: color-mix(in srgb, var(--again) 28%, transparent); }
-    .rate-hard  { background: var(--hard-soft);  color: var(--hard);  border-color: color-mix(in srgb, var(--hard) 28%, transparent); }
-    .rate-good  { background: var(--good-soft);  color: var(--good);  border-color: color-mix(in srgb, var(--good) 28%, transparent); }
-    .rate-easy  { background: var(--easy-soft);  color: var(--easy);  border-color: color-mix(in srgb, var(--easy) 28%, transparent); }
+    .rate-hard { background: var(--hard-soft); color: var(--hard); border-color: color-mix(in srgb, var(--hard) 28%, transparent); }
+    .rate-good { background: var(--good-soft); color: var(--good); border-color: color-mix(in srgb, var(--good) 28%, transparent); }
+    .rate-easy { background: var(--easy-soft); color: var(--easy); border-color: color-mix(in srgb, var(--easy) 28%, transparent); }
 
     /* Empty / Done State */
     .empty-state {
@@ -811,7 +886,7 @@
 
     .search-bar select {
       width: auto;
-      min-width: 190px;
+      min-width: 185px;
     }
 
     .deck-list {
@@ -853,8 +928,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 8px;
-      min-width: 150px;
+      gap: 6px;
+      min-width: 170px;
     }
 
     .due-text {
@@ -872,6 +947,12 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
     .field {
@@ -1048,11 +1129,12 @@
       }
       .deck-item-meta {
         flex-direction: row;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         width: 100%;
       }
-      .form-grid {
+      .form-grid, .field-row-2 {
         grid-template-columns: 1fr;
       }
       .card-scene, .card-3d {
@@ -1071,7 +1153,7 @@
         <div class="brand-logo">PT</div>
         <div>
           <h1>PT-BR Flashcards</h1>
-          <small>Repetición espaciada tipo Anki · CSV (;)</small>
+          <small>Repetición espaciada tipo Anki · Contextos y CSV (;)</small>
         </div>
       </div>
 
@@ -1104,11 +1186,23 @@
     <!-- TAB 1: ESTUDIAR -->
     <section id="tab-study" class="tab-panel active">
       <div class="toolbar">
-        <div class="tag-filters" id="studyTagFilters"></div>
-        <label class="study-mode-toggle" title="Incluye también tarjetas ya programadas para días futuros">
-          <input type="checkbox" id="chkPracticeAll" />
-          <span>Práctica libre (todas)</span>
-        </label>
+        <div class="toolbar-row">
+          <div class="filter-group">
+            <span class="filter-group-label">Tipo:</span>
+            <div class="tag-filters" id="studyTagFilters"></div>
+          </div>
+          <label class="study-mode-toggle" title="Incluye también tarjetas ya programadas para días futuros">
+            <input type="checkbox" id="chkPracticeAll" />
+            <span>Práctica libre (todas)</span>
+          </label>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="filter-group">
+            <span class="filter-group-label">Contexto:</span>
+            <div class="tag-filters" id="studyContextFilters"></div>
+          </div>
+        </div>
       </div>
 
       <div class="stats-strip">
@@ -1148,7 +1242,10 @@
               <div class="card-face card-front">
                 <div class="card-top">
                   <span class="side-pill">Anverso</span>
-                  <span class="tag-badge" id="cardFrontTag"></span>
+                  <div class="card-badges">
+                    <span class="ctx-badge" id="cardFrontCtx" style="display:none;"></span>
+                    <span class="tag-badge" id="cardFrontTag"></span>
+                  </div>
                 </div>
                 <div class="card-content" id="cardFrontContent"></div>
                 <div class="card-footer">
@@ -1160,7 +1257,10 @@
               <div class="card-face card-back">
                 <div class="card-top">
                   <span class="side-pill">Reverso</span>
-                  <span class="tag-badge" id="cardBackTag"></span>
+                  <div class="card-badges">
+                    <span class="ctx-badge" id="cardBackCtx" style="display:none;"></span>
+                    <span class="tag-badge" id="cardBackTag"></span>
+                  </div>
                 </div>
                 <div class="card-content" id="cardBackContent"></div>
                 <div class="tts-bar" id="ttsBar">
@@ -1210,10 +1310,10 @@
         <div class="empty-state" id="emptyState" style="display:none;">
           <div class="emoji">🎉</div>
           <h2 id="emptyTitle">¡Al día con este mazo!</h2>
-          <p id="emptyDesc">No tienes más tarjetas pendientes por ahora en esta etiqueta. Puedes activar la práctica libre o cambiar de filtro.</p>
+          <p id="emptyDesc">No tienes más tarjetas pendientes por ahora en este filtro. Puedes activar la práctica libre o cambiar de tipo/contexto.</p>
           <div class="empty-actions">
             <button class="btn-primary" id="btnEnablePractice">Repasar todas de nuevo</button>
-            <button class="btn-outline" id="btnSwitchAll">Ver todas las etiquetas</button>
+            <button class="btn-outline" id="btnSwitchAll">Ver todas las etiquetas y contextos</button>
           </div>
         </div>
       </div>
@@ -1276,12 +1376,13 @@
     <section id="tab-manage" class="tab-panel">
       <div class="panel-card">
         <div class="search-bar">
-          <input type="search" id="manageSearch" placeholder="Buscar en anverso, reverso o etiqueta..." />
+          <input type="search" id="manageSearch" placeholder="Buscar en anverso, reverso, tipo o contexto..." />
           <select id="manageTagFilter"></select>
+          <select id="manageContextFilter"></select>
           <button class="btn-outline" id="btnResetProgress" title="Reiniciar intervalos y progreso SRS">
             ↺ Reiniciar progreso
           </button>
-          <button class="btn-outline" id="btnRestoreDefaults" title="Restaurar las 22 tarjetas PT-BR precargadas">
+          <button class="btn-outline" id="btnRestoreDefaults" title="Restaurar las 45 tarjetas PT-BR precargadas">
             ★ Restaurar PT-BR base
           </button>
         </div>
@@ -1307,7 +1408,7 @@
                     <button type="button" data-fmt="br" data-target="newFront">&lt;br&gt;</button>
                   </div>
                 </div>
-                <textarea id="newFront" required placeholder="Ej.: [Vocabulario Técnico PT-BR]<br>¿Cómo se dice: <b>reporte</b>?"></textarea>
+                <textarea id="newFront" required placeholder="Ej.: [Vocabulario PT-BR]<br>¿Cómo se dice: <b>puerta de embarque</b>?"></textarea>
               </div>
 
               <div class="field">
@@ -1319,15 +1420,24 @@
                     <button type="button" data-fmt="br" data-target="newBack">&lt;br&gt;</button>
                   </div>
                 </div>
-                <textarea id="newBack" required placeholder="Ej.: <b>relatório</b><br><i>Nota: Nunca usar 'reporte' como sustantivo.</i>"></textarea>
+                <textarea id="newBack" required placeholder="Ej.: <b>portão de embarque</b><br><i>Nota: En Brasil se usa 'portão', no 'porta'.</i>"></textarea>
               </div>
 
-              <div class="field">
-                <div class="field-header">
-                  <label for="newTag">Etiqueta (Tag)</label>
+              <div class="field-row-2">
+                <div class="field">
+                  <div class="field-header">
+                    <label for="newTag">Tipo (Tag)</label>
+                  </div>
+                  <input type="text" id="newTag" list="tagSuggestions" value="ptbr_vocabulario_tecnico" required placeholder="ptbr_error_fosil" />
+                  <datalist id="tagSuggestions"></datalist>
                 </div>
-                <input type="text" id="newTag" list="tagSuggestions" value="ptbr_vocabulario_tecnico" required placeholder="ptbr_error_fosil" />
-                <datalist id="tagSuggestions"></datalist>
+
+                <div class="field">
+                  <div class="field-header">
+                    <label for="newContext">Contexto (opcional)</label>
+                  </div>
+                  <select id="newContext"></select>
+                </div>
               </div>
 
               <button type="submit" class="btn-primary">Guardar tarjeta en el mazo</button>
@@ -1434,7 +1544,7 @@
       <div class="dropzone" id="dropzone">
         <div style="font-size:1.8rem;">📄</div>
         <strong>Arrastra tu archivo .csv aquí o haz clic para elegir</strong>
-        <p>Formato esperado: 3 columnas separadas por <code>;</code> (<code>Anverso;Reverso;Etiqueta</code>), sin encabezados.</p>
+        <p>Formato esperado: 3 columnas separadas por <code>;</code> (<code>Anverso;Reverso;Tipo [ctx_contexto]</code>), sin encabezados.</p>
         <input type="file" id="csvFileInput" accept=".csv,text/csv,text/plain" style="display:none;" />
       </div>
 
@@ -1489,9 +1599,15 @@
           </div>
           <textarea id="editBack" required></textarea>
         </div>
-        <div class="field">
-          <label for="editTag" style="display:block;margin-bottom:6px;">Etiqueta</label>
-          <input type="text" id="editTag" list="tagSuggestions" required />
+        <div class="field-row-2">
+          <div class="field">
+            <label for="editTag" style="display:block;margin-bottom:6px;">Tipo (Tag)</label>
+            <input type="text" id="editTag" list="tagSuggestions" required />
+          </div>
+          <div class="field">
+            <label for="editContext" style="display:block;margin-bottom:6px;">Contexto</label>
+            <select id="editContext"></select>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn-outline" id="btnCancelEdit">Cancelar</button>
@@ -1514,6 +1630,37 @@
       const CLOUD_SESSION_KEY = "ptbr_anki_supabase_session_v1";
       const DAY_MS = 24 * 60 * 60 * 1000;
       const MIN_MS = 60 * 1000;
+
+      // Temario oficial de 8 contextos PT-BR
+      const CONTEXT_ORDER = [
+        "ctx_aeroporto",
+        "ctx_aluguel_carro",
+        "ctx_hotel",
+        "ctx_restaurante",
+        "ctx_transporte",
+        "ctx_compras",
+        "ctx_campo",
+        "ctx_escritorio"
+      ];
+
+      const CONTEXT_LABELS = {
+        ctx_aeroporto: "✈️ Aeropuertos y Vuelos",
+        ctx_aluguel_carro: "🚗 Renta de Autos",
+        ctx_hotel: "🏨 Hoteles",
+        ctx_restaurante: "🍽️ Restaurantes y Cafés",
+        ctx_transporte: "🚕 Taxis y Ubicación",
+        ctx_compras: "🛒 Súper y Farmacia",
+        ctx_campo: "🏭 Planta y Puerto",
+        ctx_escritorio: "💼 Oficina y Clientes"
+      };
+
+      const CATEGORY_ORDER = [
+        "ptbr_error_fosil",
+        "ptbr_vocabulario_tecnico",
+        "ptbr_conjugacion",
+        "ptbr_supervivencia",
+        "ptbr_base_critica"
+      ];
 
       // Opcional: pega aquí tu URL y Publishable/Anon Key de Supabase antes de hacer push a GitHub Pages
       // para que tu iPhone y iPad se conecten sin tener que pegar la clave manualmente.
@@ -1613,6 +1760,7 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
       let prefs = {
         theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
         activeTag: "ALL",
+        activeContext: "ALL",
         practiceAll: false,
         ttsRate: 1.0,
         ttsHistory: [],
@@ -1639,7 +1787,52 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
       let isFlipped = false;
       let pendingImportCards = [];
 
-      // Utilidades
+      // Utilidades de etiquetas y contexto
+      function parseCardTags(rawTag) {
+        const tokens = String(rawTag || "")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        let context = "";
+        let category = "";
+        for (const tok of tokens) {
+          if (!context && tok.startsWith("ctx_")) {
+            context = tok;
+          } else if (!category && !tok.startsWith("ctx_")) {
+            category = tok;
+          }
+        }
+        return {
+          category: category || "general",
+          context
+        };
+      }
+
+      function composeCardTag(category, context) {
+        const cat = String(category || "general").trim().split(/\s+/)[0] || "general";
+        const ctx = String(context || "").trim();
+        return ctx ? `${cat} ${ctx}` : cat;
+      }
+
+      function formatContextLabel(ctxCode) {
+        if (!ctxCode) return "";
+        return CONTEXT_LABELS[ctxCode] || ctxCode;
+      }
+
+      function cardMatchesFilters(card, tagFilter, ctxFilter) {
+        const parsed = parseCardTags(card.tag);
+        if (tagFilter && tagFilter !== "ALL" && parsed.category !== tagFilter) return false;
+        if (ctxFilter && ctxFilter !== "ALL") {
+          if (ctxFilter === "NONE") {
+            if (parsed.context) return false;
+          } else if (parsed.context !== ctxFilter) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      // Utilidades generales
       function todayKey() {
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -1865,6 +2058,8 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
           if (savedPrefs) prefs = { ...prefs, ...savedPrefs };
         } catch (_) {}
 
+        if (!prefs.activeContext) prefs.activeContext = "ALL";
+
         if (prefs.reviewedDate !== todayKey()) {
           prefs.reviewedToday = 0;
           prefs.reviewedDate = todayKey();
@@ -1930,24 +2125,40 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
           const parsed = parseSemicolonCSV(text);
           if (!parsed.length) return;
 
-          const existingKeys = new Set(cards.map(c => c.card_key));
+          const cardByKey = new Map(cards.map(c => [c.card_key, c]));
           let added = 0;
+          let tagUpdated = 0;
+
           for (const row of parsed) {
             const ck = hashCardKey(`${row.front}||${row.back}`);
-            if (!existingKeys.has(ck) && !tombstones[ck]) {
-              cards.push(createCardObj(row.front, row.back, row.tag, { isSeed: true, card_key: ck }));
-              existingKeys.add(ck);
+            const existing = cardByKey.get(ck);
+            if (!existing && !tombstones[ck]) {
+              const created = createCardObj(row.front, row.back, row.tag, { isSeed: true, card_key: ck });
+              cards.push(created);
+              cardByKey.set(ck, created);
               added++;
+            } else if (existing && row.tag && existing.tag !== row.tag) {
+              // Si el CSV remoto agregó un contexto (ctx_*) a una tarjeta existente, actualizar etiqueta
+              const curParsed = parseCardTags(existing.tag);
+              const remParsed = parseCardTags(row.tag);
+              if (!curParsed.context && remParsed.context) {
+                existing.tag = row.tag;
+                existing.updated_at = Date.now();
+                tagUpdated++;
+              }
             }
           }
 
-          if (added > 0) {
+          if (added > 0 || tagUpdated > 0) {
             saveCards();
             renderTagSuggestions();
             renderStudyFilters();
             renderDeckList();
             if (!isFlipped) rebuildStudyQueue();
-            showToast(`+${added} tarjetas nuevas sincronizadas desde tarjetas_anki_ptbr.csv`);
+            const parts = [];
+            if (added > 0) parts.push(`+${added} nuevas`);
+            if (tagUpdated > 0) parts.push(`${tagUpdated} con contexto actualizado`);
+            showToast(`CSV sincronizado: ${parts.join(", ")}`);
             scheduleCloudSync();
           }
         } catch (_) {
@@ -2249,7 +2460,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
             const remoteUpdated = remote ? Number(remote.updated_at || 0) : -1;
 
             if (!remote) {
-              // Solo existe localmente -> subir a Supabase
               if (localDeleted) {
                 toUpsert.push({
                   user_id: userId,
@@ -2275,7 +2485,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
                 });
               }
             } else if (remoteUpdated > localUpdated) {
-              // Remoto es más reciente -> adoptar estado remoto
               localDeckChanged = true;
               if (remote.deleted) {
                 tombstones[key] = remoteUpdated;
@@ -2298,7 +2507,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
                 });
               }
             } else if (localUpdated > remoteUpdated) {
-              // Local es más reciente -> conservar local y subir a Supabase
               if (localDeleted) {
                 toUpsert.push({
                   user_id: userId,
@@ -2324,7 +2532,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
                 });
               }
             } else {
-              // Mismo timestamp
               if (remote.deleted || localDeleted) {
                 tombstones[key] = Math.max(remoteUpdated, localUpdated);
               } else if (localCard) {
@@ -2377,13 +2584,11 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
 
             if (remoteProf && remoteProf.prefs) {
               const rp = remoteProf.prefs;
-              // Unir historial de pronunciación sin perder frases
               const mergedHist = Array.from(new Set([
                 ...(remoteProfTs >= localProfTs ? (rp.ttsHistory || []) : (prefs.ttsHistory || [])),
                 ...(remoteProfTs >= localProfTs ? (prefs.ttsHistory || []) : (rp.ttsHistory || []))
               ])).slice(0, 8);
 
-              // Conservar el mayor conteo de repasos de hoy entre dispositivos
               const today = todayKey();
               let mergedReviewedToday = prefs.reviewedDate === today ? Number(prefs.reviewedToday || 0) : 0;
               if (rp.reviewedDate === today) {
@@ -2475,7 +2680,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
         const now = Date.now();
 
         if (grade === 1) {
-          // Otra vez
           return {
             reps: 0,
             interval: 0,
@@ -2488,7 +2692,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
         }
 
         if (grade === 2) {
-          // Difícil
           const nextInterval = reps === 0 ? 0.5 : Math.max(1, Math.round(interval * 1.2));
           return {
             reps: reps + 1,
@@ -2502,7 +2705,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
         }
 
         if (grade === 3) {
-          // Bien
           let nextInterval;
           if (reps === 0) nextInterval = 1;
           else if (reps === 1) nextInterval = 3;
@@ -2518,7 +2720,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
           };
         }
 
-        // Fácil (grade === 4)
         let nextInterval;
         if (reps === 0) nextInterval = 4;
         else if (reps === 1) nextInterval = 6;
@@ -2553,35 +2754,68 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
         return `En ${formatInterval(days < 1 ? days : Math.ceil(days))}`;
       }
 
-      // Colores y etiquetas
-      function tagClass(tag) {
-        if (tag === "ptbr_error_fosil") return "tag-error";
-        if (tag === "ptbr_vocabulario_tecnico") return "tag-vocab";
-        if (tag === "ptbr_base_critica") return "tag-base";
-        if (tag === "ptbr_conjugacion") return "tag-conj";
+      // Colores, categorías y contextos
+      function tagClass(rawTag) {
+        const { category } = parseCardTags(rawTag);
+        if (category === "ptbr_error_fosil") return "tag-error";
+        if (category === "ptbr_vocabulario_tecnico") return "tag-vocab";
+        if (category === "ptbr_base_critica") return "tag-base";
+        if (category === "ptbr_conjugacion") return "tag-conj";
+        if (category === "ptbr_supervivencia") return "tag-surv";
         return "tag-other";
       }
 
-      function getAllTags() {
-        const order = ["ptbr_error_fosil", "ptbr_vocabulario_tecnico", "ptbr_conjugacion", "ptbr_base_critica"];
-        const set = new Set(cards.map(c => c.tag));
-        const ordered = order.filter(t => set.has(t));
-        const rest = Array.from(set).filter(t => !order.includes(t)).sort();
+      function getAllCategories() {
+        const set = new Set(cards.map(c => parseCardTags(c.tag).category));
+        const ordered = CATEGORY_ORDER.filter(t => set.has(t));
+        const rest = Array.from(set).filter(t => !CATEGORY_ORDER.includes(t)).sort();
         return [...ordered, ...rest];
+      }
+
+      function getUsedContexts() {
+        const set = new Set(cards.map(c => parseCardTags(c.tag).context).filter(Boolean));
+        const ordered = CONTEXT_ORDER.filter(c => set.has(c));
+        const rest = Array.from(set).filter(c => !CONTEXT_ORDER.includes(c)).sort();
+        return [...ordered, ...rest];
+      }
+
+      function populateContextSelect(selectEl, includeAll = false, selectedValue = "") {
+        if (!selectEl) return;
+        const opts = [];
+        if (includeAll) {
+          opts.push(`<option value="ALL">Todos los contextos (${cards.length})</option>`);
+          const noCtxCount = cards.filter(c => !parseCardTags(c.tag).context).length;
+          opts.push(`<option value="NONE">Sin contexto (${noCtxCount})</option>`);
+          for (const ctx of CONTEXT_ORDER) {
+            const cnt = cards.filter(c => parseCardTags(c.tag).context === ctx).length;
+            opts.push(`<option value="${escapeAttr(ctx)}">${escapeText(formatContextLabel(ctx))} (${cnt})</option>`);
+          }
+          // Contextos personalizados adicionales si existen
+          for (const ctx of getUsedContexts()) {
+            if (!CONTEXT_ORDER.includes(ctx)) {
+              const cnt = cards.filter(c => parseCardTags(c.tag).context === ctx).length;
+              opts.push(`<option value="${escapeAttr(ctx)}">${escapeText(ctx)} (${cnt})</option>`);
+            }
+          }
+        } else {
+          opts.push(`<option value="">Sin contexto (General)</option>`);
+          for (const ctx of CONTEXT_ORDER) {
+            opts.push(`<option value="${escapeAttr(ctx)}">${escapeText(formatContextLabel(ctx))}</option>`);
+          }
+        }
+        selectEl.innerHTML = opts.join("");
+        selectEl.value = selectedValue;
       }
 
       // Construcción de cola de estudio
       function rebuildStudyQueue() {
         const now = Date.now();
-        const filtered = prefs.activeTag === "ALL"
-          ? cards
-          : cards.filter(c => c.tag === prefs.activeTag);
+        const filtered = cards.filter(c => cardMatchesFilters(c, prefs.activeTag, prefs.activeContext));
 
         const queue = prefs.practiceAll
           ? [...filtered]
           : filtered.filter(c => (c.srs?.due ?? 0) <= now);
 
-        // Orden: vencidas primero (más antiguas primero), luego nuevas
         queue.sort((a, b) => (a.srs?.due ?? 0) - (b.srs?.due ?? 0));
 
         studyQueue = queue;
@@ -2610,12 +2844,26 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
           document.getElementById("cardFrontContent").innerHTML = sanitizeHTML(currentCard.front);
           document.getElementById("cardBackContent").innerHTML = sanitizeHTML(currentCard.back);
 
+          const { category, context } = parseCardTags(currentCard.tag);
           const frontTag = document.getElementById("cardFrontTag");
           const backTag = document.getElementById("cardBackTag");
-          frontTag.textContent = currentCard.tag;
-          backTag.textContent = currentCard.tag;
-          frontTag.className = "tag-badge " + tagClass(currentCard.tag);
-          backTag.className = "tag-badge " + tagClass(currentCard.tag);
+          frontTag.textContent = category;
+          backTag.textContent = category;
+          frontTag.className = "tag-badge " + tagClass(category);
+          backTag.className = "tag-badge " + tagClass(category);
+
+          const frontCtx = document.getElementById("cardFrontCtx");
+          const backCtx = document.getElementById("cardBackCtx");
+          if (context) {
+            const ctxLabel = formatContextLabel(context);
+            frontCtx.textContent = ctxLabel;
+            backCtx.textContent = ctxLabel;
+            frontCtx.style.display = "inline-flex";
+            backCtx.style.display = "inline-flex";
+          } else {
+            frontCtx.style.display = "none";
+            backCtx.style.display = "none";
+          }
 
           const meta = `Repasos: ${currentCard.srs.reps} · Facilidad: ${Math.round(currentCard.srs.ease * 100)}%`;
           document.getElementById("cardMetaFront").textContent = meta;
@@ -2693,13 +2941,11 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
 
         const parts = [];
 
-        // 1. Respuesta principal en <b> / <strong>
         for (const el of root.querySelectorAll("b, strong")) {
           const t = cleanSegment(el.textContent || "");
           if (t) parts.push(t);
         }
 
-        // 2. Frases de ejemplo en <i> / <em> tras "Ejemplo:" / "Ex.:" o que inician con "Ex.:"
         for (const el of root.querySelectorAll("i, em")) {
           const raw = (el.textContent || "").trim();
           const prevText =
@@ -2717,7 +2963,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
 
         if (parts.length > 0) return parts.join(". ");
 
-        // Fallback para tarjetas personalizadas sin <b> ni <i>
         return (root.textContent || "")
           .replace(/Nota\s*:.*$/im, "")
           .replace(/\s+/g, " ")
@@ -2867,7 +3112,6 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
 
         studyQueue.shift();
         if (result.requeue) {
-          // Reinsertar unas tarjetas más adelante para practicarla de nuevo en esta sesión
           const insertIdx = Math.min(2, studyQueue.length);
           studyQueue.splice(insertIdx, 0, currentCard);
         } else {
@@ -2889,25 +3133,32 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
       }
 
       function renderStudyFilters() {
-        const container = document.getElementById("studyTagFilters");
-        const tags = getAllTags();
-        if (prefs.activeTag !== "ALL" && !tags.includes(prefs.activeTag)) {
+        const tagContainer = document.getElementById("studyTagFilters");
+        const ctxContainer = document.getElementById("studyContextFilters");
+        const categories = getAllCategories();
+        const usedContexts = getUsedContexts();
+
+        if (prefs.activeTag !== "ALL" && !categories.includes(prefs.activeTag)) {
           prefs.activeTag = "ALL";
+        }
+        if (prefs.activeContext !== "ALL" && prefs.activeContext !== "NONE" && !usedContexts.includes(prefs.activeContext)) {
+          prefs.activeContext = "ALL";
         }
 
         const now = Date.now();
-        const countFor = (tag) => {
-          const subset = tag === "ALL" ? cards : cards.filter(c => c.tag === tag);
+        const countFor = (cat, ctx) => {
+          const subset = cards.filter(c => cardMatchesFilters(c, cat, ctx));
           return prefs.practiceAll ? subset.length : subset.filter(c => (c.srs?.due ?? 0) <= now).length;
         };
 
-        const chips = [
-          { value: "ALL", label: "Todas", count: countFor("ALL") },
-          ...tags.map(t => ({ value: t, label: t, count: countFor(t) }))
+        // 1. Chips de Tipo (respetando el Contexto activo)
+        const tagChips = [
+          { value: "ALL", label: "Todas", count: countFor("ALL", prefs.activeContext) },
+          ...categories.map(t => ({ value: t, label: t, count: countFor(t, prefs.activeContext) }))
         ];
 
-        container.innerHTML = "";
-        for (const ch of chips) {
+        tagContainer.innerHTML = "";
+        for (const ch of tagChips) {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "chip" + (prefs.activeTag === ch.value ? " active" : "");
@@ -2918,7 +3169,45 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
             renderStudyFilters();
             rebuildStudyQueue();
           });
-          container.appendChild(btn);
+          tagContainer.appendChild(btn);
+        }
+
+        // 2. Chips de Contexto (respetando el Tipo activo)
+        ctxContainer.innerHTML = "";
+        const ctxChips = [
+          { value: "ALL", label: "Todos", count: countFor(prefs.activeTag, "ALL") },
+          ...usedContexts.map(ctx => ({
+            value: ctx,
+            label: formatContextLabel(ctx),
+            count: countFor(prefs.activeTag, ctx)
+          }))
+        ];
+        if (usedContexts.length > 0) {
+          const noCtxCount = countFor(prefs.activeTag, "NONE");
+          if (noCtxCount > 0) {
+            ctxChips.push({ value: "NONE", label: "General", count: noCtxCount });
+          }
+        }
+
+        for (const ch of ctxChips) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip chip-ctx" + (prefs.activeContext === ch.value ? " active" : "");
+          btn.innerHTML = `${escapeText(ch.label)} <span class="count">${ch.count}</span>`;
+          btn.addEventListener("click", () => {
+            prefs.activeContext = ch.value;
+            savePrefs();
+            renderStudyFilters();
+            rebuildStudyQueue();
+          });
+          ctxContainer.appendChild(btn);
+        }
+
+        if (usedContexts.length === 0) {
+          const hint = document.createElement("span");
+          hint.className = "context-hint";
+          hint.textContent = "Los filtros por contexto (Aeropuerto, Hotel, etc.) aparecerán aquí al sincronizar tus tarjetas de cada sprint.";
+          ctxContainer.appendChild(hint);
         }
 
         document.getElementById("chkPracticeAll").checked = prefs.practiceAll;
@@ -2926,9 +3215,7 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
 
       function renderStatsAndProgress() {
         const now = Date.now();
-        const filtered = prefs.activeTag === "ALL"
-          ? cards
-          : cards.filter(c => c.tag === prefs.activeTag);
+        const filtered = cards.filter(c => cardMatchesFilters(c, prefs.activeTag, prefs.activeContext));
 
         const dueCount = filtered.filter(c => (c.srs?.due ?? 0) <= now).length;
         const masteredCount = filtered.filter(c => (c.srs?.interval ?? 0) >= 7).length;
@@ -2951,30 +3238,49 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
 
       function renderTagSuggestions() {
         const dl = document.getElementById("tagSuggestions");
-        const tags = Array.from(new Set(["ptbr_error_fosil", "ptbr_vocabulario_tecnico", "ptbr_base_critica", ...getAllTags()]));
-        dl.innerHTML = tags.map(t => `<option value="${escapeAttr(t)}"></option>`).join("");
+        const categories = Array.from(new Set([...CATEGORY_ORDER, ...getAllCategories()]));
+        dl.innerHTML = categories.map(t => `<option value="${escapeAttr(t)}"></option>`).join("");
 
         const manageSelect = document.getElementById("manageTagFilter");
-        const prevVal = manageSelect.value || "ALL";
-        manageSelect.innerHTML = `<option value="ALL">Todas las etiquetas (${cards.length})</option>` +
-          getAllTags().map(t => {
-            const cnt = cards.filter(c => c.tag === t).length;
+        const prevTag = manageSelect.value || "ALL";
+        manageSelect.innerHTML = `<option value="ALL">Todos los tipos (${cards.length})</option>` +
+          getAllCategories().map(t => {
+            const cnt = cards.filter(c => parseCardTags(c.tag).category === t).length;
             return `<option value="${escapeAttr(t)}">${escapeText(t)} (${cnt})</option>`;
           }).join("");
-        manageSelect.value = tags.includes(prevVal) || prevVal === "ALL" ? prevVal : "ALL";
+        manageSelect.value = categories.includes(prevTag) || prevTag === "ALL" ? prevTag : "ALL";
+
+        const manageCtx = document.getElementById("manageContextFilter");
+        const prevCtx = manageCtx.value || "ALL";
+        populateContextSelect(manageCtx, true, prevCtx);
+        if (!Array.from(manageCtx.options).some(o => o.value === prevCtx)) {
+          manageCtx.value = "ALL";
+        }
+
+        const newCtx = document.getElementById("newContext");
+        const prevNewCtx = newCtx.value || "";
+        populateContextSelect(newCtx, false, prevNewCtx);
+
+        const editCtx = document.getElementById("editContext");
+        const prevEditCtx = editCtx.value || "";
+        populateContextSelect(editCtx, false, prevEditCtx);
       }
 
       function renderDeckList() {
         const q = (document.getElementById("manageSearch").value || "").trim().toLowerCase();
         const tagFilter = document.getElementById("manageTagFilter").value || "ALL";
+        const ctxFilter = document.getElementById("manageContextFilter").value || "ALL";
 
         const filtered = cards.filter(c => {
-          if (tagFilter !== "ALL" && c.tag !== tagFilter) return false;
+          if (!cardMatchesFilters(c, tagFilter, ctxFilter)) return false;
           if (!q) return true;
+          const { context } = parseCardTags(c.tag);
+          const ctxLabel = formatContextLabel(context).toLowerCase();
           return (
             c.front.toLowerCase().includes(q) ||
             c.back.toLowerCase().includes(q) ||
-            c.tag.toLowerCase().includes(q)
+            c.tag.toLowerCase().includes(q) ||
+            ctxLabel.includes(q)
           );
         });
 
@@ -2988,6 +3294,10 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
 
         list.innerHTML = "";
         for (const card of filtered) {
+          const { category, context } = parseCardTags(card.tag);
+          const ctxBadgeHtml = context
+            ? `<span class="ctx-badge">${escapeText(formatContextLabel(context))}</span>`
+            : "";
           const item = document.createElement("div");
           item.className = "deck-item";
           item.innerHTML = `
@@ -3000,7 +3310,8 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
               <div class="deck-html">${sanitizeHTML(card.back)}</div>
             </div>
             <div class="deck-item-meta">
-              <span class="tag-badge ${tagClass(card.tag)}">${escapeText(card.tag)}</span>
+              <span class="tag-badge ${tagClass(category)}">${escapeText(category)}</span>
+              ${ctxBadgeHtml}
               <span class="due-text">${formatDueStatus(card.srs)}</span>
               <div class="item-actions">
                 <button class="btn-outline btn-sm" data-edit="${card.id}">Editar</button>
@@ -3169,6 +3480,7 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
 
         document.getElementById("btnSwitchAll").addEventListener("click", () => {
           prefs.activeTag = "ALL";
+          prefs.activeContext = "ALL";
           savePrefs();
           renderStudyFilters();
           rebuildStudyQueue();
@@ -3177,6 +3489,7 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
         // Gestionar mazo
         document.getElementById("manageSearch").addEventListener("input", renderDeckList);
         document.getElementById("manageTagFilter").addEventListener("change", renderDeckList);
+        document.getElementById("manageContextFilter").addEventListener("change", renderDeckList);
 
         document.getElementById("deckList").addEventListener("click", (e) => {
           const editId = e.target.dataset?.edit;
@@ -3184,10 +3497,20 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
           if (editId) {
             const card = cards.find(c => c.id === editId);
             if (!card) return;
+            const { category, context } = parseCardTags(card.tag);
             document.getElementById("editId").value = card.id;
             document.getElementById("editFront").value = card.front;
             document.getElementById("editBack").value = card.back;
-            document.getElementById("editTag").value = card.tag;
+            document.getElementById("editTag").value = category;
+            const editCtxSel = document.getElementById("editContext");
+            populateContextSelect(editCtxSel, false, context);
+            if (context && !Array.from(editCtxSel.options).some(o => o.value === context)) {
+              const opt = document.createElement("option");
+              opt.value = context;
+              opt.textContent = context;
+              editCtxSel.appendChild(opt);
+              editCtxSel.value = context;
+            }
             document.getElementById("editModal").classList.add("open");
           } else if (delId) {
             if (!confirm("¿Eliminar esta tarjeta del mazo?")) return;
@@ -3220,12 +3543,13 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
         });
 
         document.getElementById("btnRestoreDefaults").addEventListener("click", () => {
-          if (!confirm("¿Restaurar las 36 tarjetas PT-BR base? Se reemplazarán las tarjetas actuales.")) return;
+          const defaultParsed = parseSemicolonCSV(DEFAULT_CSV);
+          if (!confirm(`¿Restaurar las ${defaultParsed.length} tarjetas PT-BR base? Se reemplazarán las tarjetas actuales.`)) return;
           const now = Date.now();
           for (const c of cards) {
             if (c.card_key) tombstones[c.card_key] = now;
           }
-          cards = parseSemicolonCSV(DEFAULT_CSV).map(c => {
+          cards = defaultParsed.map(c => {
             const obj = createCardObj(c.front, c.back, c.tag);
             delete tombstones[obj.card_key];
             obj.updated_at = now + 1;
@@ -3260,10 +3584,12 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
           e.preventDefault();
           const front = document.getElementById("newFront").value.trim();
           const back = document.getElementById("newBack").value.trim();
-          const tag = document.getElementById("newTag").value.trim() || "general";
+          const category = document.getElementById("newTag").value.trim() || "general";
+          const context = document.getElementById("newContext").value.trim();
           if (!front || !back) return;
 
-          const newCard = createCardObj(front, back, tag);
+          const fullTag = composeCardTag(category, context);
+          const newCard = createCardObj(front, back, fullTag);
           delete tombstones[newCard.card_key];
           saveTombstones();
           cards.unshift(newCard);
@@ -3289,9 +3615,11 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
           const id = document.getElementById("editId").value;
           const card = cards.find(c => c.id === id);
           if (!card) return;
+          const category = document.getElementById("editTag").value.trim() || "general";
+          const context = document.getElementById("editContext").value.trim();
           card.front = document.getElementById("editFront").value.trim();
           card.back = document.getElementById("editBack").value.trim();
-          card.tag = document.getElementById("editTag").value.trim() || "general";
+          card.tag = composeCardTag(category, context);
           card.updated_at = Date.now();
           saveCards();
           closeEdit();
@@ -3345,12 +3673,14 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
               btnConfirmImport.disabled = true;
               return;
             }
-            const sample = parsed.slice(0, 3).map((c, idx) =>
-              `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">
-                <strong>#${idx + 1} [${escapeText(c.tag)}]</strong><br>
+            const sample = parsed.slice(0, 3).map((c, idx) => {
+              const p = parseCardTags(c.tag);
+              const ctxText = p.context ? ` · ${formatContextLabel(p.context)}` : "";
+              return `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">
+                <strong>#${idx + 1} [${escapeText(p.category)}${escapeText(ctxText)}]</strong><br>
                 <span>${sanitizeHTML(c.front)}</span>
-              </div>`
-            ).join("");
+              </div>`;
+            }).join("");
             previewEl.style.display = "block";
             previewEl.innerHTML = `<strong>Archivo listo:</strong> ${escapeText(file.name)} · <strong>${parsed.length}</strong> tarjetas detectadas.${sample}`;
             btnConfirmImport.disabled = false;
@@ -3388,19 +3718,31 @@ grant select, insert, update, delete on table public.ptbr_profiles to authentica
             saveTombstones();
             showToast(`Mazo reemplazado con ${cards.length} tarjetas`);
           } else {
-            const existingKeys = new Set(cards.map(c => c.card_key || hashCardKey(`${c.front}||${c.back}`)));
+            const cardByKey = new Map(cards.map(c => [c.card_key || hashCardKey(`${c.front}||${c.back}`), c]));
             let added = 0;
+            let updated = 0;
             for (const c of pendingImportCards) {
               const key = hashCardKey(`${c.front}||${c.back}`);
-              if (!existingKeys.has(key)) {
+              const existing = cardByKey.get(key);
+              if (!existing) {
                 delete tombstones[key];
-                cards.push(createCardObj(c.front, c.back, c.tag, { card_key: key }));
-                existingKeys.add(key);
+                const created = createCardObj(c.front, c.back, c.tag, { card_key: key });
+                cards.push(created);
+                cardByKey.set(key, created);
                 added++;
+              } else if (c.tag && existing.tag !== c.tag) {
+                const curP = parseCardTags(existing.tag);
+                const newP = parseCardTags(c.tag);
+                if (!curP.context && newP.context) {
+                  existing.tag = c.tag;
+                  existing.updated_at = now;
+                  updated++;
+                }
               }
             }
             saveTombstones();
-            showToast(`Importadas ${added} tarjetas nuevas (${pendingImportCards.length - added} duplicadas omitidas)`);
+            const skipped = pendingImportCards.length - added - updated;
+            showToast(`Importadas ${added} nuevas${updated ? `, ${updated} actualizadas` : ""} (${skipped} duplicadas omitidas)`);
           }
           saveCards();
           closeImport();
